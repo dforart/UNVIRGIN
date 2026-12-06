@@ -148,6 +148,16 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
 #cameraDetails .setupCamera button{width:100%;min-height:44px}
 .actions .primary{width:100%}
 @media(max-width:640px){.controlTop button{font-size:13px;min-height:58px}.controlTop button small{font-size:10px}#cameraDetails .setupCamera .preview{max-width:190px}}
+/* V13: true-black start menu, independent of gameplay colors. */
+.startScreen{background:#000000}
+.startScreen .setupCard{background:#080808;border-color:#303030;box-shadow:0 20px 52px #0008,inset 0 1px 0 #ffffff0a}
+.startScreen .optionBlock{background:#101010;border-color:#303030}
+.startScreen .toggleCard span,.startScreen .controlTop button{background:linear-gradient(165deg,#1d1d1d,#101010);border-color:#424242}
+.startScreen .toggleCard input:checked+span,.startScreen .controlTop button[aria-pressed="true"]{background:linear-gradient(165deg,#f4f4f4,#b9b9b9);color:#171717;border-color:#eee}
+.startScreen .stadiumHero,.startScreen .stadiumGrid img{background-color:#000000}
+.startScreen .stadiumHero span{background:#080808ed}
+.startScreen #cameraDetails{border-top-color:#303030}
+.startScreen .preview{background:#080808}
 </style>
 </head>
 <body>
