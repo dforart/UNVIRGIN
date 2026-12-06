@@ -262,9 +262,7 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
             <div class="setupCamera" id="setupCamera"></div>
           </div>
         </div>
-        <div class="optionBlock"><h3>Choose your stadium floor</h3><div class="stadiumGrid" role="radiogroup" aria-label="Stadium floor"><label class="toggleCard"><input type="radio" name="stadium" value="paradise" checked><span><img data-art="paradise" alt=""><b>Paradise</b></span></label><label class="toggleCard"><input type="radio" name="stadium" value="onyx"><span><img data-art="onyx" alt=""><b>Onyx</b></span></label><label class="toggleCard"><input type="radio" name="stadium" value="silver"><span><img data-art="silver" alt=""><b>Silver</b></span></label></div></div><div class="chipRow">
-          <label class="switch"><input id="soundChoice" type="checkbox" checked> Sound effects</label>
-        </div>
+        <div class="optionBlock"><h3>Choose your stadium floor</h3><div class="stadiumGrid" role="radiogroup" aria-label="Stadium floor"><label class="toggleCard"><input type="radio" name="stadium" value="paradise" checked><span><img data-art="paradise" alt=""><b>Paradise</b></span></label><label class="toggleCard"><input type="radio" name="stadium" value="onyx"><span><img data-art="onyx" alt=""><b>Onyx</b></span></label><label class="toggleCard"><input type="radio" name="stadium" value="silver"><span><img data-art="silver" alt=""><b>Silver</b></span></label></div></div>
         <div class="actions"><button class="primary" id="enterGame">Start match</button></div>
       </section>
     </div>
@@ -283,7 +281,6 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
         <label class="field">Opponent
           <select id="difficulty"><option value="easy">This Ain't Nothing!</option><option value="normal" selected>Not So Bad</option><option value="hard">To Tough</option></select>
         </label>
-        <button class="ghost" id="muteBtn" aria-pressed="false">Sound on</button>
         <h3>Controls</h3>
         <div class="pauseControl">
           <button class="ghost" id="camera">Enable hand control</button>
@@ -333,10 +330,10 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
   </div>
 </main>
 <div id="introScreen" hidden role="dialog" aria-modal="true" aria-label="UNVIRGIN game introduction">
-  <video id="introVideo" playsinline muted preload="none" aria-label="UNVIRGIN animated logo reveal"></video>
+  <video id="introVideo" playsinline preload="none" aria-label="UNVIRGIN animated logo reveal"></video>
   <img id="introFlyLogo" alt="" aria-hidden="true">
   <canvas id="introGlass" aria-hidden="true"></canvas>
-  <div class="introActions"><button type="button" id="introSound" aria-pressed="false">Enable intro sound</button><button type="button" id="introSkip" hidden>Skip intro</button></div>
+  <div class="introActions"><button type="button" id="introSkip" hidden>Skip intro</button></div>
 </div>
 <script type="module">
 const embeddedArt={
@@ -1398,7 +1395,7 @@ const CENTER_EDGE=EDGE+PUCK_R+2,CENTER_CORNER=CORNER-PUCK_R-2;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let player={x:W/2,y:H-120,vx:0,vy:0}, bot={x:W/2,y:120,vx:0,vy:0}, puck={x:W/2,y:H/2,vx:0,vy:0};
 let target={x:W/2,y:H-120}, scores=[0,0], running=false, finished=false, serve=0, inMatch=false;
-let stream=null, model=null, tracking=false, lastVideo=-1, lastDetect=0, lastHand=0, cameraToken=0, muted=false;
+let stream=null, model=null, tracking=false, lastVideo=-1, lastDetect=0, lastHand=0, cameraToken=0;
 let trail=[], audioCtx=null, countdown=0, tickShown=-1, dropTime=0, lastImpact=0, cameraBusy=false, audioMaster=null; const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)"); const stadiums=embeddedArt;
 const status=s=>{$('status').textContent=s;if($('pauseModal').open)$('pauseCameraStatus').textContent=s;};
 const overlay=s=>{ $('overlay').style.display=s?'grid':'none'; $('overlay').classList.toggle('countdown',/^([1-4]|GO!)$/.test(s)); $('overlay').firstElementChild.textContent=s||''; };
@@ -1409,17 +1406,17 @@ function syncSettingsToUI(){
   document.querySelectorAll('input[name="opponent"]').forEach(el=>el.checked = el.value===diff);
   document.querySelectorAll('input[name="handstyle"]').forEach(el=>el.checked = el.value===style);
   // The chosen input is independent of camera loading state.
-  $('soundChoice').checked=!muted; $('muteBtn').textContent=muted?'Sound off':'Sound on'; $('muteBtn').setAttribute('aria-pressed', String(muted)); if(audioMaster)audioMaster.gain.setTargetAtTime(muted?0:.75,audioCtx.currentTime,.015);
+
 }
 const pauseModal=$('pauseModal');
 function showPause(show){if(show){running=false;syncSettingsToUI();$('pauseTitle').textContent=finished?(scores[0]>=7?'Chrome wins!':'White wins!'):'Paused.';$('pauseInfo').textContent='Score: '+scores[0]+' — '+scores[1];$('resumeBtn').hidden=finished;$('restartBtn').textContent=finished?'Play again':'Restart match';if(!pauseModal.open)pauseModal.showModal();}else if(pauseModal.open)pauseModal.close();}
-function unlockAudio(){try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=muted?0:.75;audioMaster.connect(audioCtx.destination);}}if(audioCtx?.state==='suspended')audioCtx.resume().catch(()=>{});}catch(e){}}
-function tone(freq,duration=.12,volume=.03,type='triangle',slideTo=null,delay=0){if(muted||audioCtx?.state!=='running')return;const t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audioMaster);o.start(t);o.stop(t+duration+.03);}
+function unlockAudio(){try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=.75;audioMaster.connect(audioCtx.destination);}}if(audioCtx?.state==='suspended')audioCtx.resume().catch(()=>{});}catch(e){}}
+function tone(freq,duration=.12,volume=.03,type='triangle',slideTo=null,delay=0){if(audioCtx?.state!=='running')return;const t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audioMaster);o.start(t);o.stop(t+duration+.03);}
 function impact(freq){const now=performance.now();if(now-lastImpact<70)return;lastImpact=now;tone(freq,.07,.045,'triangle',freq*1.9);tone(freq*3,.12,.018,'sine',freq*.65);}
 function playImpact(){impact(240)}function playWall(){impact(130)}
 function playServe(){tone(250,.12,.05,'triangle',720);tone(1050,.16,.02,'sine',380,.07)}
 // Local, synthetic arena chant: staggered vowel-like voices and filtered crowd noise.
-function chant(){if(muted||audioCtx?.state!=='running')return;const sr=audioCtx.sampleRate;const duration=1.6,b=audioCtx.createBuffer(1,Math.floor(sr*duration),sr),a=b.getChannelData(0);let low=0;for(let k=0;k<a.length;k++){const t=k/sr;low=.92*low+.08*(Math.random()*2-1);let v=0;for(let n=0;n<3;n++){const p=t-n*.44;if(p<0||p>.43)continue;const env=Math.sin(Math.PI*p/.43)**1.3;for(let j=0;j<9;j++){const f=102+j*8;const ph=2*Math.PI*f*p+j*1.7+Math.sin(p*12+j)*.5;v+=env*(Math.sin(ph)+.52*Math.sin(2*ph)+.22*Math.sin(4*ph))/28;}v+=env*low*.9;}a[k]=Math.max(-1,Math.min(1,v*.48+low*.12*Math.sin(Math.PI*t/duration)));}const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=b;filter.type='bandpass';filter.frequency.value=850;filter.Q.value=.55;g.gain.value=.24;src.connect(filter);filter.connect(g);g.connect(audioMaster);src.start();}
+function chant(){if(audioCtx?.state!=='running')return;const sr=audioCtx.sampleRate;const duration=1.6,b=audioCtx.createBuffer(1,Math.floor(sr*duration),sr),a=b.getChannelData(0);let low=0;for(let k=0;k<a.length;k++){const t=k/sr;low=.92*low+.08*(Math.random()*2-1);let v=0;for(let n=0;n<3;n++){const p=t-n*.44;if(p<0||p>.43)continue;const env=Math.sin(Math.PI*p/.43)**1.3;for(let j=0;j<9;j++){const f=102+j*8;const ph=2*Math.PI*f*p+j*1.7+Math.sin(p*12+j)*.5;v+=env*(Math.sin(ph)+.52*Math.sin(2*ph)+.22*Math.sin(4*ph))/28;}v+=env*low*.9;}a[k]=Math.max(-1,Math.min(1,v*.48+low*.12*Math.sin(Math.PI*t/duration)));}const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=b;filter.type='bandpass';filter.frequency.value=850;filter.Q.value=.55;g.gain.value=.24;src.connect(filter);filter.connect(g);g.connect(audioMaster);src.start();}
 function playGoal(){tone(330,.15,.045,'triangle',660);tone(660,.21,.035,'sine',1320,.08);tone(120,.24,.04,'triangle',70);chant();}
 function resetPuck(dir=Math.random()>.5?1:-1){puck={x:W/2,y:H/2,vx:(Math.random()-.5)*240,vy:dir*300};trail=[];serve=.75;}
 function bumpScore(id){const el=$(id);el.classList.remove('scorePop');void el.offsetWidth;el.classList.add('scorePop');}
@@ -1431,7 +1428,7 @@ function resume(){if(!finished){running=true;last=performance.now();showPause(fa
 function mainMenu(){running=false;inMatch=false;showPause(false);$('setupCamera').append($('cameraBox'));$('matchScreen').hidden=true;$('setupScreen').hidden=false;window.scrollTo(0,0);$('enterGame').focus({preventScroll:true});}
 $('restartBtn').onclick=()=>newGame();$('resumeBtn').onclick=resume;$('mainMenuBtn').onclick=mainMenu;$('pause').onclick=()=>showPause(true);
 pauseModal.addEventListener('cancel',e=>{e.preventDefault();if(!finished)resume();});
-$('muteBtn').onclick=()=>{muted=!muted;syncSettingsToUI();if(!muted)unlockAudio();};$('soundChoice').onchange=()=>{muted=!$('soundChoice').checked;syncSettingsToUI();if(!muted)unlockAudio();};
+
 $('difficulty').onchange=()=>syncSettingsToUI();$('handStyle').onchange=()=>syncSettingsToUI();document.querySelectorAll('input[name="opponent"]').forEach(el=>el.onchange=()=>{$('difficulty').value=el.value;syncSettingsToUI();});document.querySelectorAll('input[name="handstyle"]').forEach(el=>el.onchange=()=>{$('handStyle').value=el.value;syncSettingsToUI();});function selectStadium(value){if(!stadiums[value])return;document.documentElement.style.setProperty('--stadium','url('+stadiums[value]+')');$('pauseStadium').value=value;document.querySelectorAll('input[name="stadium"]').forEach(el=>el.checked=el.value===value);}
 document.querySelectorAll('input[name="stadium"]').forEach(el=>el.onchange=()=>selectStadium(el.value));$('pauseStadium').onchange=()=>selectStadium($('pauseStadium').value);
 document.querySelectorAll('input[name="control"]').forEach(el=>el.onchange=()=>{if(el.checked&&el.value==='pointer'&&(stream||cameraBusy))stopCamera();});
@@ -1491,7 +1488,7 @@ function detect(t){ if(v.readyState<2||v.currentTime===lastVideo) return; lastVi
 function stopCamera(msg='Camera off. Pointer controls are ready.'){ cameraToken++; cameraBusy=false; tracking=false; if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; v.srcObject=null; v.style.display='none'; $('placeholder').style.display='block'; lc.clearRect(0,0,320,240); $('camera').disabled=false; $('stop').disabled=true; $('mode').textContent='POINTER MODE'; status(msg); $('setupStatus').textContent=msg; $('menuEnableCamera').disabled=false; $('enterGame').disabled=false;document.querySelector('input[name="control"][value="pointer"]').checked=true;syncSettingsToUI(); }
 async function enableCamera(){ if(tracking)return true;if(cameraBusy)return false;cameraBusy=true;syncSettingsToUI();$('menuEnableCamera').disabled=true;$('enterGame').disabled=true;let token=++cameraToken; $('camera').disabled=true; $('stop').disabled=false; try{ if(!navigator.mediaDevices?.getUserMedia) throw Error('Camera requires localhost or HTTPS.'); status('Requesting camera permission…'); $('setupStatus').textContent='Requesting camera permission…'; let s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false}); if(token!==cameraToken){ s.getTracks().forEach(t=>t.stop()); return; } stream=s; v.srcObject=s; await v.play(); if(token!==cameraToken)return false; v.style.display='block'; $('placeholder').style.display='none'; status('Loading hand-tracking model…'); $('setupStatus').textContent='Loading hand-tracking model…'; if(!model){ const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21'; const {FilesetResolver,HandLandmarker}=await import(base+'/vision_bundle.mjs'); const files=await FilesetResolver.forVisionTasks(base+'/wasm'); model=await HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},runningMode:'VIDEO',numHands:1}); } if(token!==cameraToken)return; lastVideo=-1; tracking=true; $('mode').textContent='HAND MODE'; status('Show your hand to the camera.'); $('setupStatus').textContent='Camera enabled.';document.querySelector('input[name="control"][value="hand"]').checked=true;syncSettingsToUI();return true; }catch(e){ if(token!==cameraToken)return false;stopCamera('Camera unavailable: '+(e.message||e.name)+'. Try pointer mode.'); $('setupStatus').textContent='Camera unavailable. Pointer mode is still available.';return false;}finally{if(token===cameraToken){cameraBusy=false;$('menuEnableCamera').disabled=tracking;$('enterGame').disabled=false;syncSettingsToUI();}} }
 $('camera').onclick=()=>enableCamera(); $('menuEnableCamera').onclick=()=>{document.querySelector('input[name="control"][value="hand"]').checked=true;enableCamera();}; $('pointerChoice').onclick=()=>{if(stream||cameraBusy||tracking)stopCamera();else{document.querySelector('input[name="control"][value="pointer"]').checked=true;syncSettingsToUI();}}; $('stop').onclick=()=>stopCamera();
-$('enterGame').onclick=async()=>{ unlockAudio(); muted=!$('soundChoice').checked; const selectedDiff=(document.querySelector('input[name="opponent"]:checked')?.value)||'normal'; $('difficulty').value=selectedDiff; const selectedStyle=(document.querySelector('input[name="handstyle"]:checked')?.value)||'chrome'; $('handStyle').value=selectedStyle; const control=(document.querySelector('input[name="control"]:checked')?.value)||'hand'; syncSettingsToUI(); if(control==='hand' && !tracking) await enableCamera(); else if(control==='pointer' && tracking) stopCamera(); $('setupScreen').hidden=true;$('matchScreen').hidden=false;$('matchCamera').append($('cameraBox'));window.scrollTo(0,0); newGame(); };
+$('enterGame').onclick=async()=>{ unlockAudio(); const selectedDiff=(document.querySelector('input[name="opponent"]:checked')?.value)||'normal'; $('difficulty').value=selectedDiff; const selectedStyle=(document.querySelector('input[name="handstyle"]:checked')?.value)||'chrome'; $('handStyle').value=selectedStyle; const control=(document.querySelector('input[name="control"]:checked')?.value)||'hand'; syncSettingsToUI(); if(control==='hand' && !tracking) await enableCamera(); else if(control==='pointer' && tracking) stopCamera(); $('setupScreen').hidden=true;$('matchScreen').hidden=false;$('matchCamera').append($('cameraBox'));window.scrollTo(0,0); newGame(); };
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('setupScreen').hidden) return; if(e.key==='Escape' && inMatch && !pauseModal.open){e.preventDefault();showPause(true);} });
 window.addEventListener('pagehide',()=>stopCamera());
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&running){ running=false; overlay('Paused'); showPause(true); } });
@@ -1803,16 +1800,16 @@ uyxxLpHCO8tY1LWJUbRNMkjcikn2yc4JGvVnyluytc8y3FQcARggBwAAACBBmw00pMEN//3xAAADAAI5
 AAADAAAl4QEYIAcBGCAHAAAAF0GeO0UVLCv/AAADAAADAAADAAADAAGfARggBwAAABUBnlp0Qn8AAAMAAAMAAAMAAAMAAf8BGCAHARggBwAAABUBnlxEJ/8AAAMAAAMAAAMAAAMAAf8BGCAHAAAAGkGaQTSkwQv//IQAAAMAAAMAAAMAAAMAAJOAARggBwEYIAcAAAAXQZ5/RRUsK/8AAAMAAAMAAAMAAAMAAZ8BGCAHAAAAFQGennRCfwAAAwAAAwAAAwAAAwAB/wEYIAcBGCAHAAAAFQGegEQn/wAAAwAAAwAAAwAAAwAB/gEYIAcAAAAZQZqENKTBCf/6WAAAAwAAAwAAAwAAAwABIwEYIAcBGCAHAAAAF0GeokUVLCv/AAADAAADAAADAAADAAGfARggBwEYIAcAAAAVAZ7DRCf/AAADAAADAAADAAADAAH/ARggB94CAExhdmM2MS4xOS4xMDEAAjBADgEYIAcBGCAH`.replace(/\s/g,'');
 $('gameLogo').src=gameLogoData;$('introFlyLogo').src=gameLogoData;
 function installIntro(){
-  const screen=$('introScreen'),video=$('introVideo'),skip=$('introSkip'),sound=$('introSound'),fly=$('introFlyLogo'),glass=$('introGlass'),menu=$('setupScreen'),logo=$('gameLogo');
+  const screen=$('introScreen'),video=$('introVideo'),skip=$('introSkip'),fly=$('introFlyLogo'),glass=$('introGlass'),menu=$('setupScreen'),logo=$('gameLogo');
   const key='unvirgin:intro:v1';let seen=false;try{seen=sessionStorage.getItem(key)==='1';}catch(e){}
   if(seen||reduceMotion.matches)return;
   try{sessionStorage.setItem(key,'1');}catch(e){}
-  let closing=false,ended=false,soundOn=false,objectURL=null,skipTimer=null,guard=null,raf=0;
+  let closing=false,ended=false,objectURL=null,skipTimer=null,guard=null,raf=0;
   menu.inert=true;screen.hidden=false;
-  const cleanup=()=>{if(ended)return;ended=true;clearTimeout(skipTimer);clearTimeout(guard);cancelAnimationFrame(raf);video.pause();video.removeAttribute('src');video.load();if(objectURL)URL.revokeObjectURL(objectURL);screen.hidden=true;fly.style.display='none';logo.style.visibility='';menu.inert=false;menu.classList.remove('introReveal','introImpact');document.removeEventListener('keydown',escapeIntro);};
+  const cleanup=()=>{if(ended)return;ended=true;clearTimeout(skipTimer);clearTimeout(guard);cancelAnimationFrame(raf);video.pause();video.removeAttribute('src');video.load();if(objectURL)URL.revokeObjectURL(objectURL);screen.hidden=true;fly.style.display='none';logo.style.visibility='';menu.inert=false;menu.classList.remove('introReveal','introImpact');document.removeEventListener('keydown',escapeIntro);document.removeEventListener('pointerup',activateIntroAudio,true);document.removeEventListener('keydown',activateIntroAudio,true);};
   function escapeIntro(e){if(e.key==='Escape'&&!skip.hidden){e.preventDefault();land(true);}}
-  function playWhoosh(){if(!soundOn||audioCtx?.state!=='running')return;const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(1100,t+.24);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.05,t+.17);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(audioMaster);o.start(t);o.stop(t+.32);}
-  function impactAudio(){if(!soundOn||audioCtx?.state!=='running')return;tone(85,.34,.13,'sine',35);tone(170,.17,.08,'triangle',50);const sr=audioCtx.sampleRate,n=Math.floor(sr*.48),b=audioCtx.createBuffer(1,n,sr),a=b.getChannelData(0);for(let i=0;i<n;i++){const t=i/sr;a[i]=(Math.random()*2-1)*Math.exp(-t*12)*(.4+.6*Math.sin(t*91)**2);}const src=audioCtx.createBufferSource(),hp=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=b;hp.type='highpass';hp.frequency.value=1800;g.gain.value=.12;src.connect(hp);hp.connect(g);g.connect(audioMaster);src.start();for(let i=0;i<7;i++)tone(1000+Math.random()*2000,.07+Math.random()*.09,.009,'sine',700+Math.random()*1000,i*.02);}
+  function playWhoosh(){if(audioCtx?.state!=='running')return;const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(1100,t+.24);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.05,t+.17);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(audioMaster);o.start(t);o.stop(t+.32);}
+  function impactAudio(){if(audioCtx?.state!=='running')return;tone(85,.34,.13,'sine',35);tone(170,.17,.08,'triangle',50);const sr=audioCtx.sampleRate,n=Math.floor(sr*.48),b=audioCtx.createBuffer(1,n,sr),a=b.getChannelData(0);for(let i=0;i<n;i++){const t=i/sr;a[i]=(Math.random()*2-1)*Math.exp(-t*12)*(.4+.6*Math.sin(t*91)**2);}const src=audioCtx.createBufferSource(),hp=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=b;hp.type='highpass';hp.frequency.value=1800;g.gain.value=.12;src.connect(hp);hp.connect(g);g.connect(audioMaster);src.start();for(let i=0;i<7;i++)tone(1000+Math.random()*2000,.07+Math.random()*.09,.009,'sine',700+Math.random()*1000,i*.02);}
   function burst(cx,cy){
     const ctx=glass.getContext('2d');if(!ctx)return;const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);glass.width=Math.round(w*dpr);glass.height=Math.round(h*dpr);ctx.scale(dpr,dpr);
     const rays=Array.from({length:15},(_,i)=>{const a=i*Math.PI*2/15+(Math.random()-.5)*.24,dist=100+Math.random()*Math.min(w,h)*.38;const pts=[[cx,cy]];for(let j=1;j<=5;j++){const d=dist*j/5;pts.push([cx+Math.cos(a)*d+(Math.random()-.5)*16,cy+Math.sin(a)*d+(Math.random()-.5)*16]);}return pts;});
@@ -1831,10 +1828,23 @@ function installIntro(){
     const anim=fly.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+s+')',offset:0},{transform:'translate('+dx*.82+'px,'+dy*.82+'px) scale('+s*1.045+')',offset:.2},{transform:'translate(0,0) scale(1.07)',offset:.84},{transform:'translate(0,0) scale(1)',offset:1}],{duration:480,easing:'cubic-bezier(.65,.03,.92,.85)',fill:'forwards'});
     await anim.finished.catch(()=>{});if(ended)return;fly.style.display='none';logo.style.visibility='';menu.classList.remove('introReveal');menu.classList.add('introImpact');impactAudio();burst(dest.left+dest.width/2,dest.top+dest.height/2);setTimeout(cleanup,720);
   }
-  skip.onclick=()=>land(true);sound.onclick=()=>{soundOn=!soundOn;video.muted=!soundOn;sound.textContent=soundOn?'Mute intro':'Enable intro sound';sound.setAttribute('aria-pressed',String(soundOn));if(soundOn){unlockAudio();video.play().catch(()=>{});}};
+  // Audio is always enabled in the game. Respect the browser's autoplay policy.
+  function activateIntroAudio(e){
+    if(!e.isTrusted||ended||e.target===skip||e.key==='Escape')return;
+    unlockAudio();
+    if(!closing&&video.muted){video.muted=false;video.play().catch(()=>{if(!closing&&!ended){video.muted=true;video.play().catch(()=>land(true));}});}
+  }
+  document.addEventListener('pointerup',activateIntroAudio,true);
+  document.addEventListener('keydown',activateIntroAudio,true);
+  skip.onclick=()=>land(true);
   document.addEventListener('keydown',escapeIntro);skipTimer=setTimeout(()=>{skip.hidden=false;},1000);guard=setTimeout(()=>land(true),13000);
   video.addEventListener('ended',()=>land(false),{once:true});video.addEventListener('error',()=>land(true),{once:true});
-  try{const bytes=Uint8Array.from(atob(introVideoData),c=>c.charCodeAt(0));objectURL=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));video.src=objectURL;video.muted=true;video.play().catch(()=>land(true));}catch(e){land(true);}
+  try{const bytes=Uint8Array.from(atob(introVideoData),c=>c.charCodeAt(0));objectURL=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));video.src=objectURL;video.muted=false;video.volume=1;unlockAudio();video.play().catch(()=>{
+    if(closing||ended)return;
+    // Safari/Chrome may reject audible autoplay without a user gesture.
+    // Keep the reveal running muted until a genuine user interaction.
+    video.muted=true;video.play().catch(()=>land(true));
+  });}catch(e){land(true);}
   window.addEventListener('pagehide',cleanup,{once:true});
 }
 installIntro();
