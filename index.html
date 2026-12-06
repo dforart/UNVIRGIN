@@ -182,6 +182,22 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
 @media(max-width:860px){#matchScreen{--stadium-x:clamp(22px,6vw,44px);--stadium-y:clamp(18px,4vw,32px);--arena-width:calc(max(200px,100svh - 120px - 2 * var(--stadium-y)) * .81578947 + 2 * var(--stadium-x))}#matchScreen .layout{grid-template-columns:1fr}#matchScreen .side{display:block;width:min(100%,var(--arena-width));margin:auto}#matchScreen .cameraPanel .preview{max-width:200px;margin:auto}#matchScreen .cameraPanel{padding:10px}}
 @media(max-width:480px){#matchScreen .brandWrap img{width:26px;height:26px}#matchScreen .brandWrap{gap:6px}#matchScreen .pauseTrigger{padding:8px 10px;font-size:12px}#matchScreen .appHeader{gap:6px}#matchScreen .brandWrap h1{font-size:clamp(16px,4.4vw,21px)}#matchScreen .cameraPanel .preview{max-width:160px}}
 @media(max-height:500px) and (orientation:landscape){#matchScreen{--stadium-x:24px;--stadium-y:16px;--arena-width:calc(max(140px,100svh - 98px - 2 * var(--stadium-y)) * .81578947 + 2 * var(--stadium-x))}#matchScreen .layout{grid-template-columns:minmax(0,1fr) minmax(140px,200px)}#matchScreen .side{width:100%}}
+/* V16: compact desktop identity and readable opponent cards. */
+.startScreen input[name="opponent"]+span{height:100%;min-height:80px;overflow-wrap:break-word}
+.startScreen input[name="opponent"]+span b{font-size:13px;line-height:1.2}
+.startScreen input[name="opponent"]+span small{font-size:11px;line-height:1.3}
+.startScreen .optionGrid:has(input[name="opponent"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:861px){
+  .startScreen .hero{padding:0 2px 8px}
+  .startScreen .heroTop{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .startScreen .heroTop img{width:52px;height:52px;flex:0 0 52px;border-radius:7px}
+  .startScreen .heroTop>div{min-width:0}
+  .startScreen .hero h1{font-size:clamp(32px,4.1vw,50px);line-height:.96;letter-spacing:-.07em}
+  .startScreen .hero .sub{font-size:10px;letter-spacing:.08em;margin:0 0 4px;line-height:1.2}
+  .startScreen .hero p{margin:7px 0 0;font-size:13px;line-height:1.4;max-width:none}
+  .startScreen .hero .stadiumHero{margin-top:12px}
+}
+@media(max-width:480px){.startScreen input[name="opponent"]+span{min-height:92px;padding:8px 6px}.startScreen input[name="opponent"]+span b{font-size:12px}.startScreen input[name="opponent"]+span small{font-size:10px}}
 </style>
 </head>
 <body>
@@ -203,9 +219,9 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
         <div class="optionBlock">
           <h3>Choose your opponent</h3>
           <div class="optionGrid">
-            <label class="toggleCard"><input type="radio" name="opponent" value="easy"><span><b>Easy</b><small>Warm-up pace.</small></span></label>
-            <label class="toggleCard"><input type="radio" name="opponent" value="normal" checked><span><b>Not So Bad</b><small>Balanced match.</small></span></label>
-            <label class="toggleCard"><input type="radio" name="opponent" value="hard"><span><b>To Tough</b><small>Fast and aggressive.</small></span></label>
+            <label class="toggleCard"><input type="radio" name="opponent" value="easy"><span><b>This Ain't Nothing!</b><small>Just the warm up</small></span></label>
+            <label class="toggleCard"><input type="radio" name="opponent" value="normal" checked><span><b>Not So Bad</b><small>Hold on now, I need practice</small></span></label>
+            <label class="toggleCard"><input type="radio" name="opponent" value="hard"><span><b>To Tough</b><small>I might just quit</small></span></label>
           </div>
         </div>
         <div class="optionBlock" id="controlPanel">
@@ -245,7 +261,7 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
       <div class="pauseSettings">
         <h3>Match settings</h3>
         <label class="field">Opponent
-          <select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Not So Bad</option><option value="hard">To Tough</option></select>
+          <select id="difficulty"><option value="easy">This Ain't Nothing!</option><option value="normal" selected>Not So Bad</option><option value="hard">To Tough</option></select>
         </label>
         <button class="ghost" id="muteBtn" aria-pressed="false">Sound on</button>
         <h3>Controls</h3>
