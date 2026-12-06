@@ -247,6 +247,78 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
 .musicToggle[aria-checked="true"] .musicSwitch i:after{background:#171717;transform:translateX(16px)}
 .musicToggle:focus-visible{outline:2px solid #eee;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.musicSwitch i:after{transition:none}}
+/* V24: viewport-locked mobile arcade; camera feed and overlay share the native aspect. */
+.rinkSlot{display:contents}
+.preview video,.preview canvas{object-fit:contain;object-position:center}
+@media(max-width:860px),(pointer:coarse) and (max-height:600px){
+  html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+  body{position:fixed;inset:0;min-height:0}
+  #matchScreen{position:fixed;inset:0;height:100dvh;width:100%;max-width:none;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;overflow:hidden;overscroll-behavior:none;--stadium-x:clamp(12px,4vw,30px);--stadium-y:clamp(12px,2.5dvh,24px)}
+  #matchScreen .appHeader{margin:0;min-height:44px;gap:5px}
+  #matchScreen .brandWrap h1{font-size:clamp(15px,4vw,22px)}
+  #matchScreen .pauseTrigger{padding:7px 10px;font-size:12px}
+  #matchScreen .layout{height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+  #matchScreen .arena{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;height:100%;gap:3px}
+  #matchScreen .score{width:100%;padding:0 8px 3px;max-width:540px}
+  #matchScreen .score strong{font-size:25px}
+  #matchScreen .rinkSlot{display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0;container-type:size}
+  #matchScreen .canvaswrap{width:min(100%,var(--fit-rink-width,100%));min-width:0;max-height:100%;margin:0;padding:var(--stadium-y) var(--stadium-x);border-radius:20px}
+  #matchScreen #rink{border-radius:13px;touch-action:none}
+  #matchScreen .side{width:100%;min-width:0;margin:0;display:none}
+  #matchScreen.cameraActive .side{display:block}
+  #matchScreen .cameraPanel{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:5px 7px;border-radius:10px}
+  #matchScreen .cameraPanel h2{display:none}
+  #matchScreen .cameraPanel .preview{width:100%;max-width:100%;height:clamp(65px,15dvh,135px);aspect-ratio:auto;margin:0 auto;border-radius:8px;background:#090909}
+  #matchScreen .cameraPanel .status{font-size:10px;line-height:1.2;margin:3px 0 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #setupScreen{position:fixed;inset:0;width:100%;height:100dvh;min-height:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));place-items:center;overflow:hidden}
+  #setupScreen .setupCard{width:min(100%,540px);max-height:100%;margin:0;padding:8px 10px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+  #setupScreen .setupCard::-webkit-scrollbar{display:none}
+  #setupScreen .setupGrid{grid-template-columns:minmax(0,1fr);gap:3px}
+  #setupScreen .hero{padding:0;margin:0}
+  #setupScreen .heroTop.gameIdentity{gap:0;margin:0}
+  #setupScreen .heroTop.gameIdentity .logoStage{width:min(52%,clamp(100px,22dvh,175px))}
+  #setupScreen .hero p{max-width:none;margin:3px auto 4px;font-size:11px;line-height:1.25}
+  #setupScreen .hero .sub{font-size:9px}
+  #setupScreen .optionBlock{padding:7px 8px;margin:0 0 5px;border-radius:10px}
+  #setupScreen .optionBlock h3{font-size:10px;letter-spacing:.07em;margin:0 0 5px}
+  #setupScreen .optionGrid,#setupScreen .stadiumGrid,#setupScreen .controlTop{gap:5px}
+  #setupScreen input[name="opponent"]+span{min-height:54px;padding:6px 5px}
+  #setupScreen input[name="opponent"]+span b{font-size:11px;margin:0 0 2px;line-height:1.1}
+  #setupScreen input[name="opponent"]+span small{font-size:9px;line-height:1.13}
+  #setupScreen .controlTop button{min-height:44px;padding:5px 7px;font-size:12px}
+  #setupScreen .controlTop button small{font-size:9px;margin-top:2px}
+  #setupScreen .controlStatus{font-size:10px;line-height:1.2;margin:4px 0 0}
+  #setupScreen #cameraDetails{margin-top:5px;padding-top:5px}
+  #setupScreen #cameraDetails h4{font-size:10px;margin:0 0 4px}
+  #setupScreen #cameraDetails .toggleCard span{min-height:34px;padding:4px}
+  #setupScreen #cameraDetails .toggleCard b{font-size:11px;margin-bottom:1px}
+  #setupScreen #cameraDetails .toggleCard small{font-size:9px}
+  #setupScreen #cameraDetails .setupCamera .preview{width:100%;max-width:100%;height:clamp(56px,12dvh,105px);aspect-ratio:auto;margin:4px auto 0}
+  #setupScreen #cameraDetails .setupCamera .status{font-size:10px;line-height:1.2;margin:3px 0 0}
+  #setupScreen .stadiumGrid .toggleCard span{padding:3px;min-height:0}
+  #setupScreen .stadiumGrid img{aspect-ratio:auto;height:clamp(35px,9dvh,65px);margin:0 0 3px;object-fit:contain}
+  #setupScreen .stadiumGrid b{font-size:10px;margin:0}
+  #setupScreen .actions{margin:4px 0 0}
+  #setupScreen .actions .primary{min-height:44px;font-size:14px;padding:8px}
+  #pauseModal{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain}
+  #pauseModal .modalInner{padding:12px}
+  #pauseModal .modalInner h2{font-size:24px;margin:0 0 4px}
+  #pauseModal .modalInner p{margin:0 0 6px}
+  #pauseModal .modalActions,#pauseModal .pauseSettings{gap:5px}
+  #pauseModal .pauseSettings{padding:6px 0}
+  #pauseModal .pauseSettings h3{margin:1px 0;font-size:10px}
+  #pauseModal .field{gap:3px}
+  #pauseModal button,#pauseModal select{min-height:40px;padding:7px 9px}
+  #pauseModal #musicToggle{min-height:44px}
+}
+@media(max-height:500px) and (orientation:landscape) and (pointer:coarse){
+  #matchScreen.cameraActive .layout{grid-template-columns:minmax(0,1fr) minmax(130px,29%);grid-template-rows:minmax(0,1fr)}
+  #matchScreen .cameraPanel .preview{height:clamp(65px,35dvh,160px)}
+  #matchScreen .side{align-self:center}
+  #setupScreen .setupCard{width:min(100%,760px)}
+  #setupScreen .setupGrid{grid-template-columns:minmax(110px,.65fr) minmax(0,1.35fr);gap:8px;align-items:center}
+  #setupScreen .heroTop.gameIdentity .logoStage{width:90%;max-width:175px}
+}
 </style>
 </head>
 <body>
@@ -342,11 +414,11 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
         <span id="mode">POINTER MODE</span>
         <div><span>WHITE</span><strong id="cpu">0</strong></div>
       </div>
-      <div class="canvaswrap">
+      <div class="rinkSlot"><div class="canvaswrap">
         <canvas id="rink" width="620" height="760" aria-label="UNVIRGIN air hockey playing field"></canvas>
         <div class="overlay" id="overlay" role="status" aria-live="polite"><span>Ready to play?</span></div>
         <div class="flashGoal" id="goalFlash" aria-hidden="true"></div>
-      </div>
+      </div></div>
     </section>
     <aside class="side">
       <div class="panel cameraPanel" id="matchCamera">
@@ -1552,11 +1624,29 @@ function draw(){ c.clearRect(0,0,W,H); roundRectPath(c,EDGE,EDGE,W-EDGE*2,H-EDGE
   c.setLineDash([]); c.strokeStyle='rgba(255,255,255,.18)'; c.lineWidth=2; c.beginPath(); c.moveTo(EDGE+24,H/2); c.lineTo(W-EDGE-24,H/2); c.stroke(); c.setLineDash([]); circle(W/2,H/2,90,null,'rgba(245,250,255,.24)'); circle(W/2,H/2,6,'rgba(255,255,255,.4)'); const gx=(W-GOAL)/2; c.strokeStyle='rgba(245,251,255,.9)'; c.lineWidth=8; c.beginPath(); c.moveTo(gx,EDGE+1); c.lineTo(gx+GOAL,EDGE+1); c.stroke(); c.beginPath(); c.moveTo(gx,H-EDGE-1); c.lineTo(gx+GOAL,H-EDGE-1); c.stroke(); drawCenterChrome(); c.restore(); if(running&&serve<=0){ trail.push({x:puck.x,y:puck.y}); if(trail.length>10) trail.shift(); } trail.forEach((p,i)=>circle(p.x,p.y,PUCK_R*(i+1)/trail.length,`rgba(228,236,255,${.028*(i+1)})`)); drawPaddle(bot.x,bot.y,PAD_R,'white'); drawPaddle(player.x,player.y,PAD_R,'chrome'); if(countdown>0)return; const elevation=dropTime>0&&!reduceMotion.matches?85*(dropTime/.42)**2:0; circle(puck.x,puck.y,PUCK_R+3+elevation*.07,'#00000080'); c.save(); c.translate(0,-elevation); if(elevation){c.translate(puck.x,puck.y);c.scale(1+elevation*.003,1+elevation*.003);c.translate(-puck.x,-puck.y);} const puckGrad=c.createRadialGradient(puck.x-6,puck.y-8,2,puck.x,puck.y,PUCK_R); puckGrad.addColorStop(0,'#ffffff'); puckGrad.addColorStop(.45,'#d7dde5'); puckGrad.addColorStop(1,'#7e8794'); circle(puck.x,puck.y,PUCK_R,puckGrad,'#f6f7fb',1.5); circle(puck.x,puck.y,PUCK_R-7,'rgba(42,46,52,.78)');c.restore(); }
 let last=performance.now(); function frame(t){ let elapsed=Math.max(0,(t-last)/1000),dt=Math.min(.045,elapsed); last=t; if(running){if(countdown>0){countdown=Math.max(0,countdown-elapsed);const num=Math.ceil(countdown);if(num!==tickShown){tickShown=num;if(num){overlay(String(num));tone(440+(4-num)*90,.10,.04,'triangle');}else{dropTime=.42;overlay('GO!');tone(800,.18,.045,'triangle',1250);}}}else if(dropTime>0){dropTime=Math.max(0,dropTime-elapsed);if(dropTime===0){overlay('');playServe();setMusicMix();}}else{let n=Math.max(1,Math.ceil(dt/.006));for(let i=0;i<n&&running;i++)step(dt/n||.001);}} if(inMatch)draw(); if(tracking&&stream&&model&&t-lastDetect>32){ lastDetect=t; detect(t); } requestAnimationFrame(frame); } requestAnimationFrame(frame);
 const v=$('video'), lc=$('landmarks').getContext('2d');
+const cameraPreview=v.parentElement;
+function resizeCameraOverlay(){
+  if(!v.videoWidth||!v.videoHeight)return;
+  const scale=240/Math.min(v.videoWidth,v.videoHeight);
+  const w=Math.max(1,Math.round(v.videoWidth*scale)),h=Math.max(1,Math.round(v.videoHeight*scale));
+  if(lc.canvas.width!==w||lc.canvas.height!==h){lc.canvas.width=w;lc.canvas.height=h;}
+}
+v.addEventListener('loadedmetadata',resizeCameraOverlay);v.addEventListener('resize',resizeCameraOverlay);
+const rinkSlot=document.querySelector('.rinkSlot'),rinkWrap=rinkSlot.querySelector('.canvaswrap');
+function fitMobileRink(){
+  if(!rinkSlot.clientWidth||!rinkSlot.clientHeight)return;
+  const css=getComputedStyle(rinkWrap),px=parseFloat(css.paddingLeft)+parseFloat(css.paddingRight)+parseFloat(css.borderLeftWidth)+parseFloat(css.borderRightWidth),py=parseFloat(css.paddingTop)+parseFloat(css.paddingBottom)+parseFloat(css.borderTopWidth)+parseFloat(css.borderBottomWidth);
+  const width=Math.max(1,Math.min(rinkSlot.clientWidth,Math.max(1,rinkSlot.clientHeight-py)*W/H+px));
+  rinkWrap.style.setProperty('--fit-rink-width',width+'px');
+}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitMobileRink).observe(rinkSlot);
+window.addEventListener('resize',fitMobileRink);
+window.visualViewport?.addEventListener('resize',fitMobileRink);
 const links=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
-function drawHandEffect(hand, t){ const pts=hand.map(p=>({x:p.x*320,y:p.y*240})); const effect=$('handStyle').value; lc.save(); lc.clearRect(0,0,320,240); lc.lineCap='round'; lc.lineJoin='round'; if(effect==='chrome'){ const lg=lc.createLinearGradient(0,0,320,240); lg.addColorStop(0,'#ffffff'); lg.addColorStop(.5,'#9ca3af'); lg.addColorStop(1,'#e5edf9'); lc.strokeStyle=lg; lc.lineWidth=3; for(const [a,b] of links){ lc.beginPath(); lc.moveTo(pts[a].x,pts[a].y); lc.lineTo(pts[b].x,pts[b].y); lc.stroke(); } lc.fillStyle='#f2f6ff'; for(const p of pts){ lc.beginPath(); lc.arc(p.x,p.y,3.1,0,Math.PI*2); lc.fill(); } } else if(effect==='neon'){ const hue=((t/10)%360); lc.shadowBlur=10; lc.shadowColor=`hsl(${hue} 95% 70%)`; lc.strokeStyle=`hsl(${hue} 95% 70%)`; lc.lineWidth=4; for(const [a,b] of links){ lc.beginPath(); lc.moveTo(pts[a].x,pts[a].y); lc.lineTo(pts[b].x,pts[b].y); lc.stroke(); } lc.fillStyle=`hsl(${(hue+60)%360} 95% 70%)`; for(const p of pts){ lc.beginPath(); lc.arc(p.x,p.y,3.4,0,Math.PI*2); lc.fill(); } } else { const palm=[0,5,9,13,17]; lc.beginPath(); palm.forEach((n,i)=>i?lc.lineTo(pts[n].x,pts[n].y):lc.moveTo(pts[n].x,pts[n].y)); lc.closePath(); lc.fillStyle='rgba(241,245,255,.7)'; lc.fill(); lc.strokeStyle='#0b0d11'; lc.lineWidth=3; lc.stroke(); lc.lineWidth=8; lc.strokeStyle='#e5ebf5'; for(const [a,b] of links){ lc.beginPath(); lc.moveTo(pts[a].x,pts[a].y); lc.lineTo(pts[b].x,pts[b].y); lc.stroke(); } lc.fillStyle='#0f1115'; for(const p of pts){ lc.beginPath(); lc.arc(p.x,p.y,2.5,0,Math.PI*2); lc.fill(); } } lc.restore(); }
-function detect(t){ if(v.readyState<2||v.currentTime===lastVideo) return; lastVideo=v.currentTime; let result; try{ result=model.detectForVideo(v,t); }catch(e){ stopCamera('Tracking error. Pointer mode is available.'); return; } let hand=result.landmarks?.[0]; if(!hand){ lc.clearRect(0,0,320,240); if(t-lastHand>400) status('No hand detected. Show an open hand to the camera.'); return; } lastHand=t; status('Hand detected • move to control paddle'); drawHandEffect(hand,t); let x=(hand[0].x+hand[5].x+hand[9].x+hand[13].x+hand[17].x)/5; let y=(hand[0].y+hand[5].y+hand[9].y+hand[13].y+hand[17].y)/5; aim(clamp((1-x-.12)/.76,0,1)*W,H/2+clamp((y-.12)/.76,0,1)*H/2); }
-function stopCamera(msg='Camera off. Pointer controls are ready.'){ cameraToken++; cameraBusy=false; tracking=false; if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; v.srcObject=null; v.style.display='none'; $('placeholder').style.display='block'; lc.clearRect(0,0,320,240); $('camera').disabled=false; $('stop').disabled=true; $('mode').textContent='POINTER MODE'; status(msg); $('setupStatus').textContent=msg; $('menuEnableCamera').disabled=false; $('enterGame').disabled=false;document.querySelector('input[name="control"][value="pointer"]').checked=true;syncSettingsToUI(); }
-async function enableCamera(){ if(tracking)return true;if(cameraBusy)return false;cameraBusy=true;syncSettingsToUI();$('menuEnableCamera').disabled=true;$('enterGame').disabled=true;let token=++cameraToken; $('camera').disabled=true; $('stop').disabled=false; try{ if(!navigator.mediaDevices?.getUserMedia) throw Error('Camera requires localhost or HTTPS.'); status('Requesting camera permission…'); $('setupStatus').textContent='Requesting camera permission…'; let s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false}); if(token!==cameraToken){ s.getTracks().forEach(t=>t.stop()); return; } stream=s; v.srcObject=s; await v.play(); if(token!==cameraToken)return false; v.style.display='block'; $('placeholder').style.display='none'; status('Loading hand-tracking model…'); $('setupStatus').textContent='Loading hand-tracking model…'; if(!model){ const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21'; const {FilesetResolver,HandLandmarker}=await import(base+'/vision_bundle.mjs'); const files=await FilesetResolver.forVisionTasks(base+'/wasm'); model=await HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},runningMode:'VIDEO',numHands:1}); } if(token!==cameraToken)return; lastVideo=-1; tracking=true; $('mode').textContent='HAND MODE'; status('Show your hand to the camera.'); $('setupStatus').textContent='Camera enabled.';document.querySelector('input[name="control"][value="hand"]').checked=true;syncSettingsToUI();return true; }catch(e){ if(token!==cameraToken)return false;stopCamera('Camera unavailable: '+(e.message||e.name)+'. Try pointer mode.'); $('setupStatus').textContent='Camera unavailable. Pointer mode is still available.';return false;}finally{if(token===cameraToken){cameraBusy=false;$('menuEnableCamera').disabled=tracking;$('enterGame').disabled=false;syncSettingsToUI();}} }
+function drawHandEffect(hand, t){ resizeCameraOverlay(); const pts=hand.map(p=>({x:p.x*lc.canvas.width,y:p.y*lc.canvas.height})); const effect=$('handStyle').value; lc.save(); lc.clearRect(0,0,lc.canvas.width,lc.canvas.height); lc.lineCap='round'; lc.lineJoin='round'; if(effect==='chrome'){ const lg=lc.createLinearGradient(0,0,320,240); lg.addColorStop(0,'#ffffff'); lg.addColorStop(.5,'#9ca3af'); lg.addColorStop(1,'#e5edf9'); lc.strokeStyle=lg; lc.lineWidth=3; for(const [a,b] of links){ lc.beginPath(); lc.moveTo(pts[a].x,pts[a].y); lc.lineTo(pts[b].x,pts[b].y); lc.stroke(); } lc.fillStyle='#f2f6ff'; for(const p of pts){ lc.beginPath(); lc.arc(p.x,p.y,3.1,0,Math.PI*2); lc.fill(); } } else if(effect==='neon'){ const hue=((t/10)%360); lc.shadowBlur=10; lc.shadowColor=`hsl(${hue} 95% 70%)`; lc.strokeStyle=`hsl(${hue} 95% 70%)`; lc.lineWidth=4; for(const [a,b] of links){ lc.beginPath(); lc.moveTo(pts[a].x,pts[a].y); lc.lineTo(pts[b].x,pts[b].y); lc.stroke(); } lc.fillStyle=`hsl(${(hue+60)%360} 95% 70%)`; for(const p of pts){ lc.beginPath(); lc.arc(p.x,p.y,3.4,0,Math.PI*2); lc.fill(); } } else { const palm=[0,5,9,13,17]; lc.beginPath(); palm.forEach((n,i)=>i?lc.lineTo(pts[n].x,pts[n].y):lc.moveTo(pts[n].x,pts[n].y)); lc.closePath(); lc.fillStyle='rgba(241,245,255,.7)'; lc.fill(); lc.strokeStyle='#0b0d11'; lc.lineWidth=3; lc.stroke(); lc.lineWidth=8; lc.strokeStyle='#e5ebf5'; for(const [a,b] of links){ lc.beginPath(); lc.moveTo(pts[a].x,pts[a].y); lc.lineTo(pts[b].x,pts[b].y); lc.stroke(); } lc.fillStyle='#0f1115'; for(const p of pts){ lc.beginPath(); lc.arc(p.x,p.y,2.5,0,Math.PI*2); lc.fill(); } } lc.restore(); }
+function detect(t){ if(v.readyState<2||v.currentTime===lastVideo) return; lastVideo=v.currentTime; let result; try{ result=model.detectForVideo(v,t); }catch(e){ stopCamera('Tracking error. Pointer mode is available.'); return; } let hand=result.landmarks?.[0]; if(!hand){ lc.clearRect(0,0,lc.canvas.width,lc.canvas.height); if(t-lastHand>400) status('No hand detected. Show an open hand to the camera.'); return; } lastHand=t; status('Hand detected • move to control paddle'); drawHandEffect(hand,t); let x=(hand[0].x+hand[5].x+hand[9].x+hand[13].x+hand[17].x)/5; let y=(hand[0].y+hand[5].y+hand[9].y+hand[13].y+hand[17].y)/5; aim(clamp((1-x-.12)/.76,0,1)*W,H/2+clamp((y-.12)/.76,0,1)*H/2); }
+function stopCamera(msg='Camera off. Pointer controls are ready.'){ cameraToken++; cameraBusy=false; tracking=false; if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; v.srcObject=null; v.style.display='none'; $('matchScreen').classList.remove('cameraActive'); $('placeholder').style.display='block'; lc.clearRect(0,0,lc.canvas.width,lc.canvas.height); $('camera').disabled=false; $('stop').disabled=true; $('mode').textContent='POINTER MODE'; status(msg); $('setupStatus').textContent=msg; $('menuEnableCamera').disabled=false; $('enterGame').disabled=false;document.querySelector('input[name="control"][value="pointer"]').checked=true;syncSettingsToUI(); }
+async function enableCamera(){ if(tracking)return true;if(cameraBusy)return false;cameraBusy=true;syncSettingsToUI();$('menuEnableCamera').disabled=true;$('enterGame').disabled=true;let token=++cameraToken; $('camera').disabled=true; $('stop').disabled=false; try{ if(!navigator.mediaDevices?.getUserMedia) throw Error('Camera requires localhost or HTTPS.'); status('Requesting camera permission…'); $('setupStatus').textContent='Requesting camera permission…'; let s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:360},aspectRatio:{ideal:16/9},facingMode:'user'},audio:false}); if(token!==cameraToken){ s.getTracks().forEach(t=>t.stop()); return; } stream=s; v.srcObject=s; await v.play(); if(token!==cameraToken)return false; v.style.display='block'; resizeCameraOverlay(); $('matchScreen').classList.add('cameraActive'); $('placeholder').style.display='none'; status('Loading hand-tracking model…'); $('setupStatus').textContent='Loading hand-tracking model…'; if(!model){ const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21'; const {FilesetResolver,HandLandmarker}=await import(base+'/vision_bundle.mjs'); const files=await FilesetResolver.forVisionTasks(base+'/wasm'); model=await HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},runningMode:'VIDEO',numHands:1}); } if(token!==cameraToken)return; lastVideo=-1; tracking=true; $('mode').textContent='HAND MODE'; status('Show your hand to the camera.'); $('setupStatus').textContent='Camera enabled.';document.querySelector('input[name="control"][value="hand"]').checked=true;syncSettingsToUI();return true; }catch(e){ if(token!==cameraToken)return false;stopCamera('Camera unavailable: '+(e.message||e.name)+'. Try pointer mode.'); $('setupStatus').textContent='Camera unavailable. Pointer mode is still available.';return false;}finally{if(token===cameraToken){cameraBusy=false;$('menuEnableCamera').disabled=tracking;$('enterGame').disabled=false;syncSettingsToUI();}} }
 $('camera').onclick=()=>enableCamera(); $('menuEnableCamera').onclick=()=>{document.querySelector('input[name="control"][value="hand"]').checked=true;enableCamera();}; $('pointerChoice').onclick=()=>{if(stream||cameraBusy||tracking)stopCamera();else{document.querySelector('input[name="control"][value="pointer"]').checked=true;syncSettingsToUI();}}; $('stop').onclick=()=>stopCamera();
 $('enterGame').onclick=async()=>{ unlockAudio(); const selectedDiff=(document.querySelector('input[name="opponent"]:checked')?.value)||'normal'; $('difficulty').value=selectedDiff; const selectedStyle=(document.querySelector('input[name="handstyle"]:checked')?.value)||'chrome'; $('handStyle').value=selectedStyle; const control=(document.querySelector('input[name="control"]:checked')?.value)||'hand'; syncSettingsToUI(); if(control==='hand' && !tracking) await enableCamera(); else if(control==='pointer' && tracking) stopCamera(); $('setupScreen').hidden=true;$('matchScreen').hidden=false;$('matchCamera').append($('cameraBox'));window.scrollTo(0,0); newGame(); };
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('setupScreen').hidden) return; if(e.key==='Escape' && inMatch && !pauseModal.open){e.preventDefault();showPause(true);} });
