@@ -16,7 +16,7 @@
   --muted:#b9c0ca;
   --text:#f5f7fb;
 }
-html,body{margin:0;min-height:100%;background:radial-gradient(circle at top,#2a2d34 0%,#191b20 42%,#121316 100%);color:var(--text);font:15px Helvetica,Arial,sans-serif;}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at top,#2a2d34 0%,#191b20 42%,#121316 100%);color:var(--text);font:16px Helvetica,Arial,sans-serif;}
 body{overflow-x:hidden}
 button,input,select{font:inherit}
 [hidden]{display:none !important}
@@ -36,9 +36,9 @@ main{max-width:1100px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-ri
 .arena{padding:12px}
 .score{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:0 8px 10px}
 .score>div:last-child{text-align:right}
-.score span{font-size:11px;letter-spacing:.12em;font-weight:bold;color:#d5dbe5}
+.score span{font-size:14px;letter-spacing:.12em;font-weight:bold;color:#d5dbe5}
 .score strong{display:block;font-size:32px;line-height:1.05;font-variant-numeric:tabular-nums}
-.score #mode{font-size:10px;text-align:center;color:#d7e0ef}
+.score #mode{font-size:14px;text-align:center;color:#d7e0ef}
 .quick{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:0 0 10px}
 .canvaswrap{position:relative;width:min(100%,calc((100svh - 150px)*.81578947));margin:auto}
 #rink{display:block;width:100%;height:auto;aspect-ratio:620/760;touch-action:none;background:#000000;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
@@ -46,17 +46,17 @@ main{max-width:1100px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-ri
 .overlay span{padding:12px 18px;border-radius:14px;background:rgba(18,21,27,.8);border:1px solid rgba(222,233,255,.18);font-size:clamp(16px,4vw,26px);font-weight:700;backdrop-filter:blur(5px)}
 .side{display:grid;gap:12px}
 .panel{padding:14px;min-width:0}
-.panel h2{margin:0 0 10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#edf3ff}
+.panel h2{margin:0 0 10px;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#edf3ff}
 .panel p,.help,.status{color:#dde4f0}
-.help{font-size:13px;line-height:1.55;margin:0}
+.help{font-size:14px;line-height:1.55;margin:0}
 .preview{aspect-ratio:4/3;position:relative;background:linear-gradient(180deg,#262b34,#1a1e25);border-radius:14px;overflow:hidden;border:1px solid rgba(179,194,216,.18);display:grid;place-items:center;color:#d5dae4}
 .preview video,.preview canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:scaleX(-1)}
 .preview video{display:none}
 .preview canvas{pointer-events:none}
-.preview .placeholder{z-index:0;font-size:13px;letter-spacing:.06em}
-.status{font-size:12px;min-height:36px;line-height:1.45;margin:.75rem 0 0}
+.preview .placeholder{z-index:0;font-size:14px;letter-spacing:.06em}
+.status{font-size:14px;min-height:36px;line-height:1.45;margin:.75rem 0 0}
 .selects{display:grid;gap:10px}
-label.field{display:grid;gap:6px;font-size:12px;color:var(--muted)}
+label.field{display:grid;gap:6px;font-size:16px;color:var(--muted)}
 .startScreen{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:22px max(16px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:
 linear-gradient(140deg,rgba(255,255,255,.06),transparent 30%),
 linear-gradient(315deg,rgba(206,220,255,.07),transparent 25%),
@@ -70,23 +70,23 @@ overflow:auto}
 .heroTop{display:flex;align-items:center;gap:14px;margin-bottom:10px}
 .heroTop img{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
 .hero h1{font-size:clamp(42px,8vw,86px);line-height:.88;letter-spacing:-.08em;margin:0;text-shadow:0 12px 24px rgba(0,0,0,.22)}
-.hero p{margin:10px 0 0;color:#dae0ea;max-width:38ch;font-size:15px;line-height:1.55}
-.hero .sub{margin-top:6px;font-size:12px;letter-spacing:.26em;color:#d7deea;text-transform:uppercase}
+.hero p{margin:10px 0 0;color:#dae0ea;max-width:38ch;font-size:16px;line-height:1.55}
+.hero .sub{margin-top:6px;font-size:14px;letter-spacing:.26em;color:#d7deea;text-transform:uppercase}
 .arcadeStrip{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.arcadeStrip div{padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.08);font-size:12px;color:#eff4ff;text-transform:uppercase;letter-spacing:.08em}
+.arcadeStrip div{padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.08);font-size:16px;color:#eff4ff;text-transform:uppercase;letter-spacing:.08em}
 .optionBlock{padding:14px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.09);margin-bottom:12px}
-.optionBlock h3{margin:0 0 10px;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.optionBlock h3{margin:0 0 10px;font-size:16px;letter-spacing:.1em;text-transform:uppercase}
 .optionGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .optionGrid.two{grid-template-columns:repeat(2,1fr)}
 .toggleCard{position:relative;display:block}
 .toggleCard input{position:absolute;opacity:0;inset:0}
 .toggleCard span{display:block;border-radius:14px;padding:12px 12px;min-height:76px;background:linear-gradient(180deg,#3b404a,#282c34);border:1px solid rgba(169,182,201,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-.toggleCard b{display:block;font-size:14px;margin-bottom:4px}
-.toggleCard small{display:block;font-size:12px;color:#dbe3ef;line-height:1.35}
+.toggleCard b{display:block;font-size:16px;margin-bottom:4px}
+.toggleCard small{display:block;font-size:14px;color:#dbe3ef;line-height:1.35}
 .toggleCard input:checked + span{background:linear-gradient(180deg,#edf2ff,#b9c4d7);color:#0e131a;border-color:#dce6f8;box-shadow:0 8px 20px rgba(209,222,255,.18), inset 0 1px 0 rgba(255,255,255,.6)}
 .toggleCard input:checked + span small{color:#2b3746}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.chipRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#eef3fb;font-size:13px}
+.chipRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#eef3fb;font-size:16px}
 .switch{display:flex;align-items:center;gap:8px}
 .switch input{accent-color:#d9e5ff}
 .modal{position:fixed;inset:0;z-index:55;background:rgba(10,12,15,.56);backdrop-filter:blur(6px);display:none;place-items:center;padding:18px}
@@ -100,7 +100,7 @@ overflow:auto}
 @keyframes goalPulse{0%{transform:scale(.94);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:0}}
 .scorePop{animation:scorePop .45s ease}
 @keyframes scorePop{0%{transform:scale(1)}35%{transform:scale(1.32)}100%{transform:scale(1)}}
-.smallMuted{font-size:12px;color:#d7dee9}
+.smallMuted{font-size:14px;color:#d7dee9}
 @media (max-width:860px){.setupGrid,.layout{grid-template-columns:1fr}.canvaswrap{width:min(100%,calc((100svh - 186px)*.81578947))}.side{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){main{padding-top:12px}.appHeader{align-items:flex-start}.topTools{width:100%;justify-content:flex-start}.quick{grid-template-columns:1fr 1fr 1fr}.side{grid-template-columns:1fr}.setupCard{padding:18px}.hero h1{font-size:clamp(34px,15vw,64px)}.optionGrid,.optionGrid.two,.arcadeStrip{grid-template-columns:1fr}.heroTop img{width:54px;height:54px}}
 
@@ -109,10 +109,10 @@ overflow:auto}
 .startScreen{position:relative;min-height:100svh;place-items:start center;background:radial-gradient(ellipse at 0 10%,#62717e,#30343c 50%,#1f2228);overflow:visible}
 .setupCard{margin:auto;overflow:hidden;background:linear-gradient(135deg,#3d444f,#262b34);border-radius:16px}
 .setupCard:before{display:none}.setupGrid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
-.hero{position:sticky;top:16px}.heroTop{display:block}.heroTop img{width:74px;height:74px;border-radius:10px}.hero h1{font-size:clamp(34px,5.8vw,76px);font-style:oblique;letter-spacing:-.07em;text-transform:uppercase}.hero .sub{font-size:11px;letter-spacing:.12em}.hero .stadiumHero{margin-top:18px;aspect-ratio:1;max-height:400px;background-image:var(--stadium);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#21252c;border:1px solid #919aa8;border-radius:14px;box-shadow:0 10px 35px #0005;display:grid;place-items:center}.hero .stadiumHero span{background:#1b2027ed;padding:8px 14px;font-size:12px;font-weight:bold;letter-spacing:.12em;transform:skew(-7deg);border:1px solid #c3cbd7}
-.optionBlock{background:#333944;border-color:#687380}.optionGrid .toggleCard span{min-height:62px;padding:9px}.toggleCard input{width:100%;height:100%;margin:0;cursor:pointer;z-index:1}.toggleCard input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}.stadiumGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stadiumGrid .toggleCard span{padding:5px;min-height:0}.stadiumGrid img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1c2028;border-radius:7px;margin-bottom:7px}.stadiumGrid b{padding:0 3px;font-size:12px;overflow-wrap:anywhere}.actions .primary{flex:1;font-size:17px;min-height:54px;text-transform:uppercase;font-style:oblique}.arena{padding:10px;background:#343a44}.canvaswrap{box-sizing:border-box;width:min(100%,calc((100svh - 175px)*.81578947));padding:clamp(12px,3vw,29px);border:1px solid #a5afbd;border-radius:28px;background-image:var(--stadium);background-size:100% 100%;background-position:center;box-shadow:0 12px 28px #0007}.canvaswrap #rink{background:#000000;border-radius:19px;box-shadow:0 0 0 3px #aeb8c2,0 3px 18px #000b}.overlay{inset:clamp(12px,3vw,29px)}.overlay span{font-style:oblique;font-size:clamp(20px,5vw,44px);font-weight:900;letter-spacing:-.05em;text-transform:uppercase;box-shadow:0 8px 20px #0006}.overlay.countdown span{font-size:clamp(48px,10vw,96px);background:transparent;border:0;box-shadow:none;text-shadow:0 4px 12px #000,0 0 25px #c4d9ff;transform:translateY(-16%)}.flashGoal{inset:clamp(12px,3vw,29px);border-radius:19px}.appHeader h1{font-size:clamp(20px,4vw,38px)}.quick{grid-template-columns:1fr auto auto}.cameraPanel .preview{max-width:250px;margin:auto}.setupCamera .preview{max-width:180px;margin:8px 0}.setupCamera button{margin:4px 0}.setupCamera .status{min-height:0;margin:5px 0}.modal{border:0;width:min(92vw,420px);max-height:90svh;padding:0;background:transparent;position:fixed;inset:0;margin:auto;overflow:auto;color:#fff}.modal[open]{display:block}.modal::backdrop{background:#12151bdd;backdrop-filter:blur(4px)}.modalInner{width:100%}.modal:not([open]){display:none}.score span{color:#e3e7ec}body{background:radial-gradient(ellipse at 0 0,#4f5967,#292e37 70%)}
+.hero{position:sticky;top:16px}.heroTop{display:block}.heroTop img{width:74px;height:74px;border-radius:10px}.hero h1{font-size:clamp(34px,5.8vw,76px);font-style:oblique;letter-spacing:-.07em;text-transform:uppercase}.hero .sub{font-size:14px;letter-spacing:.12em}.hero .stadiumHero{margin-top:18px;aspect-ratio:1;max-height:400px;background-image:var(--stadium);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#21252c;border:1px solid #919aa8;border-radius:14px;box-shadow:0 10px 35px #0005;display:grid;place-items:center}.hero .stadiumHero span{background:#1b2027ed;padding:8px 14px;font-size:16px;font-weight:bold;letter-spacing:.12em;transform:skew(-7deg);border:1px solid #c3cbd7}
+.optionBlock{background:#333944;border-color:#687380}.optionGrid .toggleCard span{min-height:62px;padding:9px}.toggleCard input{width:100%;height:100%;margin:0;cursor:pointer;z-index:1}.toggleCard input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}.stadiumGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stadiumGrid .toggleCard span{padding:5px;min-height:0}.stadiumGrid img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1c2028;border-radius:7px;margin-bottom:7px}.stadiumGrid b{padding:0 3px;font-size:16px;overflow-wrap:anywhere}.actions .primary{flex:1;font-size:17px;min-height:54px;text-transform:uppercase;font-style:oblique}.arena{padding:10px;background:#343a44}.canvaswrap{box-sizing:border-box;width:min(100%,calc((100svh - 175px)*.81578947));padding:clamp(12px,3vw,29px);border:1px solid #a5afbd;border-radius:28px;background-image:var(--stadium);background-size:100% 100%;background-position:center;box-shadow:0 12px 28px #0007}.canvaswrap #rink{background:#000000;border-radius:19px;box-shadow:0 0 0 3px #aeb8c2,0 3px 18px #000b}.overlay{inset:clamp(12px,3vw,29px)}.overlay span{font-style:oblique;font-size:clamp(20px,5vw,44px);font-weight:900;letter-spacing:-.05em;text-transform:uppercase;box-shadow:0 8px 20px #0006}.overlay.countdown span{font-size:clamp(48px,10vw,96px);background:transparent;border:0;box-shadow:none;text-shadow:0 4px 12px #000,0 0 25px #c4d9ff;transform:translateY(-16%)}.flashGoal{inset:clamp(12px,3vw,29px);border-radius:19px}.appHeader h1{font-size:clamp(20px,4vw,38px)}.quick{grid-template-columns:1fr auto auto}.cameraPanel .preview{max-width:250px;margin:auto}.setupCamera .preview{max-width:180px;margin:8px 0}.setupCamera button{margin:4px 0}.setupCamera .status{min-height:0;margin:5px 0}.modal{border:0;width:min(92vw,420px);max-height:90svh;padding:0;background:transparent;position:fixed;inset:0;margin:auto;overflow:auto;color:#fff}.modal[open]{display:block}.modal::backdrop{background:#12151bdd;backdrop-filter:blur(4px)}.modalInner{width:100%}.modal:not([open]){display:none}.score span{color:#e3e7ec}body{background:radial-gradient(ellipse at 0 0,#4f5967,#292e37 70%)}
 @media(max-width:860px){.setupGrid{grid-template-columns:1fr}.hero{position:static}.heroTop{display:flex;align-items:center}.hero .stadiumHero{display:none}.hero h1{font-size:clamp(34px,8vw,65px)}.canvaswrap{width:min(100%,calc((100svh - 182px)*.81578947 + 26px))}}
-@media(max-width:640px){.setupCard{padding:14px}.optionGrid,.arcadeStrip{grid-template-columns:repeat(3,minmax(0,1fr))}.optionGrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.optionGrid .toggleCard span{min-height:62px;padding:7px}.toggleCard small{font-size:10px}.toggleCard b{font-size:12px}.appHeader{align-items:center}.topTools{width:auto;flex-shrink:0}.topTools button{font-size:12px;padding:8px}.quick button{font-size:12px;padding:8px 5px}.canvaswrap{width:min(100%,calc((100svh - 210px)*.81578947 + 24px));min-width:min(100%,220px)}.score span{font-size:10px}.score strong{font-size:26px}.hero p{font-size:13px}.startScreen{padding-top:12px}.setupCamera .preview{max-width:160px}}
+@media(max-width:640px){.setupCard{padding:14px}.optionGrid,.arcadeStrip{grid-template-columns:repeat(3,minmax(0,1fr))}.optionGrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.optionGrid .toggleCard span{min-height:62px;padding:7px}.toggleCard small{font-size:14px}.toggleCard b{font-size:16px}.appHeader{align-items:center}.topTools{width:auto;flex-shrink:0}.topTools button{font-size:16px;padding:8px}.quick button{font-size:16px;padding:8px 5px}.canvaswrap{width:min(100%,calc((100svh - 210px)*.81578947 + 24px));min-width:min(100%,220px)}.score span{font-size:14px}.score strong{font-size:26px}.hero p{font-size:16px}.startScreen{padding-top:12px}.setupCamera .preview{max-width:160px}}
 @media(max-height:500px) and (orientation:landscape){.layout{grid-template-columns:minmax(0,1fr) 230px}.canvaswrap{width:min(100%,calc((100svh - 145px)*.81578947 + 24px));min-width:0}.side{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flashGoal{display:none}}
 /* V8: graphite arcade finish and progressive camera setup. */
@@ -135,19 +135,19 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
 .preview{background:#191919;border-color:#555}.score span,.score #mode{color:#ddd}
 .controlTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .controlTop button{font-weight:700;min-height:62px;text-align:left;padding:10px;line-height:1.2;box-shadow:none}
-.controlTop button small{display:block;font-weight:400;font-size:11px;color:inherit;margin-top:4px}
+.controlTop button small{display:block;font-weight:400;font-size:14px;color:inherit;margin-top:4px}
 .controlTop button[aria-pressed="true"]{background:linear-gradient(165deg,#f4f4f4,#b9b9b9);color:#171717;border-color:#eee}
 .controlTop button:disabled{opacity:.75;cursor:wait}
-.controlStatus{font-size:12px;line-height:1.5;color:#d2d2d2;margin:10px 0 0}
+.controlStatus{font-size:14px;line-height:1.5;color:#d2d2d2;margin:10px 0 0}
 #cameraDetails{margin-top:14px;padding-top:14px;border-top:1px solid #484848}
-#cameraDetails h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:#e3e3e3}
+#cameraDetails h4{font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:#e3e3e3}
 #cameraDetails .optionGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 #cameraDetails .toggleCard span{min-height:48px}
 #cameraDetails .setupCamera .preview{max-width:220px;width:100%;margin:0 auto 8px}
 #cameraDetails .setupCamera .status{margin:6px 0}
 #cameraDetails .setupCamera button{width:100%;min-height:44px}
 .actions .primary{width:100%}
-@media(max-width:640px){.controlTop button{font-size:13px;min-height:58px}.controlTop button small{font-size:10px}#cameraDetails .setupCamera .preview{max-width:190px}}
+@media(max-width:640px){.controlTop button{font-size:16px;min-height:58px}.controlTop button small{font-size:14px}#cameraDetails .setupCamera .preview{max-width:190px}}
 /* V13: true-black start menu, independent of gameplay colors. */
 .startScreen{background:#000000}
 .startScreen .setupCard{background:#080808;border-color:#303030;box-shadow:0 20px 52px #0008,inset 0 1px 0 #ffffff0a}
@@ -173,19 +173,19 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
 #matchScreen .cameraPanel{background:#101010;border-color:#343434;padding:12px}
 #matchScreen .cameraPanel .status{min-height:0;margin:8px 0 0}
 .pauseSettings{text-align:left;display:grid;gap:9px;padding:14px 0;border-block:1px solid #3a3a3a}
-.pauseSettings h3{margin:3px 0;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#ddd}
+.pauseSettings h3{margin:3px 0;font-size:16px;text-transform:uppercase;letter-spacing:.09em;color:#ddd}
 .pauseSettings select{width:100%;min-width:0}
 .pauseControl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pauseControl button{font-size:12px;padding:8px}
-#pauseCameraStatus{font-size:12px;min-height:0;margin:0}
+.pauseControl button{font-size:16px;padding:8px}
+#pauseCameraStatus{font-size:14px;min-height:0;margin:0}
 #pauseModal .modalInner{background:#101010;border-color:#444}
 @media(max-width:860px){#matchScreen{--stadium-x:clamp(22px,6vw,44px);--stadium-y:clamp(18px,4vw,32px);--arena-width:calc(max(200px,100svh - 120px - 2 * var(--stadium-y)) * .81578947 + 2 * var(--stadium-x))}#matchScreen .layout{grid-template-columns:1fr}#matchScreen .side{display:block;width:min(100%,var(--arena-width));margin:auto}#matchScreen .cameraPanel .preview{max-width:200px;margin:auto}#matchScreen .cameraPanel{padding:10px}}
-@media(max-width:480px){#matchScreen .brandWrap img{width:26px;height:26px}#matchScreen .brandWrap{gap:6px}#matchScreen .pauseTrigger{padding:8px 10px;font-size:12px}#matchScreen .appHeader{gap:6px}#matchScreen .brandWrap h1{font-size:clamp(16px,4.4vw,21px)}#matchScreen .cameraPanel .preview{max-width:160px}}
+@media(max-width:480px){#matchScreen .brandWrap img{width:26px;height:26px}#matchScreen .brandWrap{gap:6px}#matchScreen .pauseTrigger{padding:8px 10px;font-size:16px}#matchScreen .appHeader{gap:6px}#matchScreen .brandWrap h1{font-size:clamp(16px,4.4vw,21px)}#matchScreen .cameraPanel .preview{max-width:160px}}
 @media(max-height:500px) and (orientation:landscape){#matchScreen{--stadium-x:24px;--stadium-y:16px;--arena-width:calc(max(140px,100svh - 98px - 2 * var(--stadium-y)) * .81578947 + 2 * var(--stadium-x))}#matchScreen .layout{grid-template-columns:minmax(0,1fr) minmax(140px,200px)}#matchScreen .side{width:100%}}
 /* V16: compact desktop identity and readable opponent cards. */
 .startScreen input[name="opponent"]+span{height:100%;min-height:80px;overflow-wrap:break-word}
-.startScreen input[name="opponent"]+span b{font-size:13px;line-height:1.2}
-.startScreen input[name="opponent"]+span small{font-size:11px;line-height:1.3}
+.startScreen input[name="opponent"]+span b{font-size:16px;line-height:1.2}
+.startScreen input[name="opponent"]+span small{font-size:14px;line-height:1.3}
 .startScreen .optionGrid:has(input[name="opponent"]){grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(min-width:861px){
   .startScreen .hero{padding:0 2px 8px}
@@ -193,16 +193,16 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
   .startScreen .heroTop img{width:52px;height:52px;flex:0 0 52px;border-radius:7px}
   .startScreen .heroTop>div{min-width:0}
   .startScreen .hero h1{font-size:clamp(32px,4.1vw,50px);line-height:.96;letter-spacing:-.07em}
-  .startScreen .hero .sub{font-size:10px;letter-spacing:.08em;margin:0 0 4px;line-height:1.2}
-  .startScreen .hero p{margin:7px 0 0;font-size:13px;line-height:1.4;max-width:none}
+  .startScreen .hero .sub{font-size:14px;letter-spacing:.08em;margin:0 0 4px;line-height:1.2}
+  .startScreen .hero p{margin:7px 0 0;font-size:16px;line-height:1.4;max-width:none}
   .startScreen .hero .stadiumHero{margin-top:12px}
 }
-@media(max-width:480px){.startScreen input[name="opponent"]+span{min-height:92px;padding:8px 6px}.startScreen input[name="opponent"]+span b{font-size:12px}.startScreen input[name="opponent"]+span small{font-size:10px}}
+@media(max-width:480px){.startScreen input[name="opponent"]+span{min-height:92px;padding:8px 6px}.startScreen input[name="opponent"]+span b{font-size:16px}.startScreen input[name="opponent"]+span small{font-size:14px}}
 /* V18 — cinematic logo reveal and landing */
 .visuallyHidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .startScreen .heroTop.gameIdentity{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0 0 8px}
 .startScreen .heroTop.gameIdentity #gameLogo{display:block;width:min(100%,350px);height:auto;max-height:234px;flex:none;object-fit:contain;border-radius:0;filter:none;mix-blend-mode:screen}
-.startScreen .heroTop.gameIdentity .sub{margin:0;font-size:11px;letter-spacing:.12em}
+.startScreen .heroTop.gameIdentity .sub{margin:0;font-size:14px;letter-spacing:.12em}
 .startScreen .hero p{text-align:center}
 @media(min-width:861px){.startScreen .hero .stadiumHero{width:min(100%,340px);height:auto;max-height:none;aspect-ratio:1;margin:12px auto 0}.startScreen .heroTop.gameIdentity #gameLogo{width:min(100%,330px);max-height:220px}}
 @media(max-width:860px){.startScreen .heroTop.gameIdentity #gameLogo{width:min(76%,250px);max-height:167px}.startScreen .hero{padding:0 2px 8px}}
@@ -228,8 +228,8 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
 #setupScreen.introImpact .settledGlass{animation:glassSettle .72s ease-out both}
 @keyframes glassSettle{from{opacity:1}to{opacity:.76}}
 #introFlyLogo{mix-blend-mode:normal;background:transparent}
-#introPrompt{position:absolute;z-index:4;left:12px;right:12px;bottom:max(28px,env(safe-area-inset-bottom));text-align:center;color:#eee;font-size:clamp(13px,2.6vw,17px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;text-shadow:0 2px 10px #000}
-#introPrompt span{display:block;font-size:10px;letter-spacing:.04em;font-weight:400;color:#aaa;text-transform:none;margin-top:6px}
+#introPrompt{position:absolute;z-index:4;left:12px;right:12px;bottom:max(28px,env(safe-area-inset-bottom));text-align:center;color:#eee;font-size:clamp(16px,2.6vw,17px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;text-shadow:0 2px 10px #000}
+#introPrompt span{display:block;font-size:14px;letter-spacing:.04em;font-weight:400;color:#aaa;text-transform:none;margin-top:6px}
 #introScreen.awaitingAudio{cursor:pointer}
 #introScreen.awaitingAudio video{visibility:hidden}
 #introScreen.awaitingAudio #introFlyLogo{display:block;position:absolute;left:50%;top:46%;width:min(82vw,660px);height:auto;max-height:65svh;transform:translate(-50%,-50%);object-fit:contain}
@@ -239,8 +239,8 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
 @media(prefers-reduced-motion:reduce){#setupScreen.introImpact .settledGlass{animation:none}}
 /* V23: music-only control inside the match pause menu. */
 #pauseModal .musicToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;min-height:54px;padding:10px 12px;background:#181818;border:1px solid #424242;border-radius:10px;box-shadow:none;color:#f5f5f5}
-.musicToggle b,.musicToggle small{display:block}.musicToggle b{font-size:14px}.musicToggle small{font-size:11px;margin-top:3px;color:#aaa}
-.musicSwitch{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.05em}
+.musicToggle b,.musicToggle small{display:block}.musicToggle b{font-size:16px}.musicToggle small{font-size:14px;margin-top:3px;color:#aaa}
+.musicSwitch{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;letter-spacing:.05em}
 .musicSwitch i{position:relative;display:block;width:38px;height:22px;border-radius:20px;background:#424242;border:1px solid #777}
 .musicSwitch i:after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#b7b7b7;transition:transform .16s ease}
 .musicToggle[aria-checked="true"] .musicSwitch i{background:#d8d8d8;border-color:#eee}
@@ -255,8 +255,8 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
   body{position:fixed;inset:0;min-height:0}
   #matchScreen{position:fixed;inset:0;height:100dvh;width:100%;max-width:none;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;overflow:hidden;overscroll-behavior:none;--stadium-x:clamp(12px,4vw,30px);--stadium-y:clamp(12px,2.5dvh,24px)}
   #matchScreen .appHeader{margin:0;min-height:44px;gap:5px}
-  #matchScreen .brandWrap h1{font-size:clamp(15px,4vw,22px)}
-  #matchScreen .pauseTrigger{padding:7px 10px;font-size:12px}
+  #matchScreen .brandWrap h1{font-size:clamp(16px,4vw,22px)}
+  #matchScreen .pauseTrigger{padding:7px 10px;font-size:16px}
   #matchScreen .layout{height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px;align-items:stretch}
   #matchScreen .arena{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;height:100%;gap:3px}
   #matchScreen .score{width:100%;padding:0 8px 3px;max-width:540px}
@@ -269,7 +269,7 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
   #matchScreen .cameraPanel{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:5px 7px;border-radius:10px}
   #matchScreen .cameraPanel h2{display:none}
   #matchScreen .cameraPanel .preview{width:100%;max-width:100%;height:clamp(65px,15dvh,135px);aspect-ratio:auto;margin:0 auto;border-radius:8px;background:#090909}
-  #matchScreen .cameraPanel .status{font-size:10px;line-height:1.2;margin:3px 0 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #matchScreen .cameraPanel .status{font-size:14px;line-height:1.2;margin:3px 0 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #setupScreen{position:fixed;inset:0;width:100%;height:100dvh;min-height:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));place-items:center;overflow:hidden}
   #setupScreen .setupCard{width:min(100%,540px);max-height:100%;margin:0;padding:8px 10px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
   #setupScreen .setupCard::-webkit-scrollbar{display:none}
@@ -277,36 +277,36 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
   #setupScreen .hero{padding:0;margin:0}
   #setupScreen .heroTop.gameIdentity{gap:0;margin:0}
   #setupScreen .heroTop.gameIdentity .logoStage{width:min(52%,clamp(100px,22dvh,175px))}
-  #setupScreen .hero p{max-width:none;margin:3px auto 4px;font-size:11px;line-height:1.25}
-  #setupScreen .hero .sub{font-size:9px}
+  #setupScreen .hero p{max-width:none;margin:3px auto 4px;font-size:16px;line-height:1.25}
+  #setupScreen .hero .sub{font-size:14px}
   #setupScreen .optionBlock{padding:7px 8px;margin:0 0 5px;border-radius:10px}
-  #setupScreen .optionBlock h3{font-size:10px;letter-spacing:.07em;margin:0 0 5px}
+  #setupScreen .optionBlock h3{font-size:16px;letter-spacing:.07em;margin:0 0 5px}
   #setupScreen .optionGrid,#setupScreen .stadiumGrid,#setupScreen .controlTop{gap:5px}
   #setupScreen input[name="opponent"]+span{min-height:54px;padding:6px 5px}
-  #setupScreen input[name="opponent"]+span b{font-size:11px;margin:0 0 2px;line-height:1.1}
-  #setupScreen input[name="opponent"]+span small{font-size:9px;line-height:1.13}
-  #setupScreen .controlTop button{min-height:44px;padding:5px 7px;font-size:12px}
-  #setupScreen .controlTop button small{font-size:9px;margin-top:2px}
-  #setupScreen .controlStatus{font-size:10px;line-height:1.2;margin:4px 0 0}
+  #setupScreen input[name="opponent"]+span b{font-size:16px;margin:0 0 2px;line-height:1.1}
+  #setupScreen input[name="opponent"]+span small{font-size:14px;line-height:1.13}
+  #setupScreen .controlTop button{min-height:44px;padding:5px 7px;font-size:16px}
+  #setupScreen .controlTop button small{font-size:14px;margin-top:2px}
+  #setupScreen .controlStatus{font-size:14px;line-height:1.2;margin:4px 0 0}
   #setupScreen #cameraDetails{margin-top:5px;padding-top:5px}
-  #setupScreen #cameraDetails h4{font-size:10px;margin:0 0 4px}
+  #setupScreen #cameraDetails h4{font-size:16px;margin:0 0 4px}
   #setupScreen #cameraDetails .toggleCard span{min-height:34px;padding:4px}
-  #setupScreen #cameraDetails .toggleCard b{font-size:11px;margin-bottom:1px}
-  #setupScreen #cameraDetails .toggleCard small{font-size:9px}
+  #setupScreen #cameraDetails .toggleCard b{font-size:16px;margin-bottom:1px}
+  #setupScreen #cameraDetails .toggleCard small{font-size:14px}
   #setupScreen #cameraDetails .setupCamera .preview{width:100%;max-width:100%;height:clamp(56px,12dvh,105px);aspect-ratio:auto;margin:4px auto 0}
-  #setupScreen #cameraDetails .setupCamera .status{font-size:10px;line-height:1.2;margin:3px 0 0}
+  #setupScreen #cameraDetails .setupCamera .status{font-size:14px;line-height:1.2;margin:3px 0 0}
   #setupScreen .stadiumGrid .toggleCard span{padding:3px;min-height:0}
   #setupScreen .stadiumGrid img{aspect-ratio:auto;height:clamp(35px,9dvh,65px);margin:0 0 3px;object-fit:contain}
-  #setupScreen .stadiumGrid b{font-size:10px;margin:0}
+  #setupScreen .stadiumGrid b{font-size:16px;margin:0}
   #setupScreen .actions{margin:4px 0 0}
-  #setupScreen .actions .primary{min-height:44px;font-size:14px;padding:8px}
+  #setupScreen .actions .primary{min-height:44px;font-size:16px;padding:8px}
   #pauseModal{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain}
   #pauseModal .modalInner{padding:12px}
   #pauseModal .modalInner h2{font-size:24px;margin:0 0 4px}
   #pauseModal .modalInner p{margin:0 0 6px}
   #pauseModal .modalActions,#pauseModal .pauseSettings{gap:5px}
   #pauseModal .pauseSettings{padding:6px 0}
-  #pauseModal .pauseSettings h3{margin:1px 0;font-size:10px}
+  #pauseModal .pauseSettings h3{margin:1px 0;font-size:16px}
   #pauseModal .field{gap:3px}
   #pauseModal button,#pauseModal select{min-height:40px;padding:7px 9px}
   #pauseModal #musicToggle{min-height:44px}
@@ -318,6 +318,68 @@ button.primary{background:linear-gradient(#f2f2f2,#bdbdbd);color:#171717;border-
   #setupScreen .setupCard{width:min(100%,760px)}
   #setupScreen .setupGrid{grid-template-columns:minmax(110px,.65fr) minmax(0,1.35fr);gap:8px;align-items:center}
   #setupScreen .heroTop.gameIdentity .logoStage{width:90%;max-width:175px}
+}
+
+/* V25: edge-to-edge responsive menus and accessible type scale. */
+html,body{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,select{font-size:16px}
+.startScreen{min-height:100dvh}
+#setupScreen .setupCard{width:100%;max-width:none;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+#setupScreen .setupGrid{width:100%;max-width:1240px;margin:auto}
+#setupScreen .hero p{font-size:16px;line-height:1.35}
+#setupScreen .heroTop.gameIdentity .sub{font-size:14px}
+#setupScreen .optionBlock h3,#setupScreen #cameraDetails h4,#pauseModal .pauseSettings h3{font-size:16px;line-height:1.2;letter-spacing:.04em}
+#setupScreen .toggleCard b,#setupScreen .stadiumGrid b,#setupScreen input[name="opponent"]+span b,#setupScreen #cameraDetails .toggleCard b{font-size:16px;line-height:1.15;overflow-wrap:normal}
+#setupScreen .toggleCard small,#setupScreen input[name="opponent"]+span small,#setupScreen #cameraDetails .toggleCard small,#setupScreen .controlTop button small{font-size:14px;line-height:1.2}
+#setupScreen .controlTop button,#setupScreen .actions .primary,#matchScreen .pauseTrigger,#pauseModal button,#pauseModal select,#pauseModal .field,#pauseModal .musicToggle b,#pauseModal .musicSwitch{font-size:16px}
+#setupScreen .controlStatus,#setupScreen .setupCamera .status,#matchScreen .cameraPanel .status,#pauseModal #pauseCameraStatus,#pauseModal .musicToggle small,.score span,.score #mode,#introPrompt span,.preview .placeholder{font-size:14px;line-height:1.25}
+#introPrompt{font-size:clamp(16px,2.6vw,20px)}
+#matchScreen .brandWrap h1{font-size:clamp(16px,3.2vw,34px)}
+@media(min-width:861px) and (min-height:601px){
+  #setupScreen{display:flex;align-items:center;justify-content:center;padding:clamp(16px,3vh,42px) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+  #setupScreen .setupCard{margin:0;padding:clamp(12px,2.4vw,32px)}
+  #setupScreen .setupGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,60px)}
+  #setupScreen .heroTop.gameIdentity .logoStage{width:min(100%,420px)}
+  #setupScreen .hero .stadiumHero{width:min(100%,clamp(220px,36vh,380px))}
+  #setupScreen .hero p{margin:8px auto 0}
+}
+@media(max-width:860px),(pointer:coarse) and (max-height:600px){
+  #setupScreen{padding:0;place-items:stretch}
+  #setupScreen .setupCard{width:100%;height:100%;max-height:100%;max-width:none;margin:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain}
+  #setupScreen .setupGrid{width:100%;max-width:none;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(6px,1.5dvh,16px);align-items:stretch}
+  #setupScreen .setupGrid>section:not(.hero){display:flex;flex-direction:column;min-width:0;gap:clamp(5px,1.2dvh,12px)}
+  #setupScreen .heroTop.gameIdentity .logoStage{width:min(65%,clamp(120px,24dvh,290px))}
+  #setupScreen .hero p{margin:4px auto 0}
+  #setupScreen .optionBlock{padding:clamp(8px,1.6dvh,15px);margin:0;border-radius:12px}
+  #setupScreen .optionBlock h3{margin:0 0 7px}
+  #setupScreen .optionGrid,#setupScreen .stadiumGrid,#setupScreen .controlTop{gap:7px}
+  #setupScreen input[name="opponent"]+span{min-height:84px;padding:8px 6px;overflow-wrap:normal}
+  #setupScreen .controlTop button{min-height:60px;padding:8px}
+  #setupScreen .controlStatus{margin:6px 0 0}
+  #setupScreen #cameraDetails .toggleCard span{min-height:50px;padding:6px}
+  #setupScreen .stadiumGrid img{height:clamp(48px,10dvh,130px);margin:0 0 4px}
+  #setupScreen .stadiumGrid .toggleCard span{padding:5px}
+  #setupScreen .actions{margin:auto 0 0;padding-top:3px;flex-shrink:0}
+  #setupScreen .actions .primary{min-height:48px}
+  #matchScreen .cameraPanel .status{white-space:normal;overflow:visible;text-overflow:clip}
+  #pauseModal{inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;background:#101010;padding:0}
+  #pauseModal .modalInner{width:100%;min-height:100%;max-width:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:center}
+  #pauseModal .modalActions{width:100%;max-width:680px;margin:0 auto;gap:9px}
+  #pauseModal .pauseSettings{gap:9px;padding:10px 0}
+  #pauseModal button,#pauseModal select{min-height:44px}
+  #pauseModal .modalInner h2{font-size:clamp(28px,6vw,40px);margin:0 0 8px}
+}
+@media(max-width:380px) and (orientation:portrait){
+  #setupScreen .setupCard{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+  #setupScreen .optionGrid,#setupScreen .stadiumGrid{gap:4px}
+  #setupScreen .optionBlock{padding:7px}
+  #setupScreen input[name="opponent"]+span{padding:7px 4px;overflow-wrap:anywhere}
+  #setupScreen .stadiumGrid b{overflow-wrap:anywhere}
+}
+@media(max-height:500px) and (orientation:landscape) and (pointer:coarse){
+  #setupScreen .setupGrid{grid-template-columns:minmax(125px,.7fr) minmax(0,1.3fr);grid-template-rows:1fr;align-items:center;gap:12px}
+  #setupScreen .heroTop.gameIdentity .logoStage{width:min(100%,240px)}
+  #pauseModal .modalInner{justify-content:flex-start}
 }
 </style>
 </head>
