@@ -1603,18 +1603,11 @@ const stadiumPuckStyles={
 function drawStadiumInlay(){
  const art=stadiumFloorImages[activeStadium];
  if(!art||!art.complete||!art.naturalWidth||!art.naturalHeight)return;
- // Fit the entire original image inside the rounded floor, with a small edge clearance.
- const inset=EDGE+9,w=W-inset*2,h=H-inset*2,r=CORNER-9;
- const iw=art.naturalWidth,ih=art.naturalHeight;
- const fits=s=>Math.hypot(Math.max(0,iw*s/2-(w/2-r)),Math.max(0,ih*s/2-(h/2-r)))<=r;
- let lo=0,hi=Math.min(w/iw,h/ih);
- if(fits(hi))lo=hi;
- else for(let i=0;i<18;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid;}
- const dw=iw*lo,dh=ih*lo;
- c.save();
- roundRectPath(c,EDGE+3,EDGE+3,W-2*(EDGE+3),H-2*(EDGE+3),CORNER-3);c.clip();
- c.globalAlpha=.25;c.drawImage(art,(W-dw)/2,(H-dh)/2,dw,dh);
- c.restore();
+ const inset=EDGE+3,w=W-inset*2,h=H-inset*2;
+ // Cover the complete floor without stretching the original design.
+ const scale=Math.max(w/art.naturalWidth,h/art.naturalHeight);
+ const dw=art.naturalWidth*scale,dh=art.naturalHeight*scale;
+ c.save();c.globalAlpha=.35;c.drawImage(art,(W-dw)/2,(H-dh)/2,dw,dh);c.restore();
 }
 const status=s=>{$('status').textContent=s;if($('pauseModal').open)$('pauseCameraStatus').textContent=s;};
 const overlay=s=>{ $('overlay').style.display=s?'grid':'none'; $('overlay').classList.toggle('countdown',/^([1-4]|GO!)$/.test(s)); $('overlay').firstElementChild.textContent=s||''; };
