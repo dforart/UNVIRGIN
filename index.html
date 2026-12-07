@@ -1607,7 +1607,7 @@ function drawStadiumInlay(){
  // Cover the complete floor without stretching the original design.
  const scale=Math.max(w/art.naturalWidth,h/art.naturalHeight);
  const dw=art.naturalWidth*scale,dh=art.naturalHeight*scale;
- c.save();c.globalAlpha=.15;c.drawImage(art,(W-dw)/2,(H-dh)/2,dw,dh);c.restore();
+ c.save();c.globalAlpha=.25;c.drawImage(art,(W-dw)/2,(H-dh)/2,dw,dh);c.restore();
 }
 const status=s=>{$('status').textContent=s;if($('pauseModal').open)$('pauseCameraStatus').textContent=s;};
 const overlay=s=>{ $('overlay').style.display=s?'grid':'none'; $('overlay').classList.toggle('countdown',/^([1-4]|GO!)$/.test(s)); $('overlay').firstElementChild.textContent=s||''; };
