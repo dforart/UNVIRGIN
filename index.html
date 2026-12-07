@@ -2053,7 +2053,8 @@ window.addEventListener('pagehide',()=>{if(musicGain&&audioCtx)musicGain.gain.va
 window.addEventListener('pageshow',()=>{if(musicReady){unlockAudio();setMusicMix();}});
 // Match Moment: result images are generated locally, never uploaded.
 const resultModal=$('resultModal'),resultCard=$('resultCard'),resultLive=$('resultPhotoLive');
-let resultPhoto=null,resultBlob=null,resultGeneration=0,photoArmed=false,holdStart=0;
+const PHOTO_COUNTDOWN_MS=4000;
+let resultPhoto=null,resultBlob=null,resultGeneration=0,photoArmed=false,holdStart=0,photoDeadline=0,photoRaf=0;
 function resultText(){return (scores[0]>=7?'YOU WON.':'YOU LOST.')+' '+scores[0]+'–'+scores[1]+' | UNVIRGIN AIR HOCKEY';}
 function paintResult(){
  const ctx=resultCard.getContext('2d');ctx.fillStyle='#080808';ctx.fillRect(0,0,720,1280);ctx.textAlign='center';ctx.textBaseline='middle';
@@ -2070,15 +2071,36 @@ function paintResult(){
  resultBlob=null;$('saveResult').disabled=$('shareResult').disabled=true;const gen=++resultGeneration;
  resultCard.toBlob(b=>{if(gen!==resultGeneration||!resultModal.open)return;resultBlob=b;$('saveResult').disabled=$('shareResult').disabled=!b;if(!b)$('resultNotice').textContent='Image unavailable. Try again after another match.';},'image/png');$('shareResult').textContent=resultPhoto?'Share photo':'Share score';
 }
-function cancelPhoto(){photoArmed=false;holdStart=0;resultLive.hidden=true;resultLive.width=resultLive.height=1;$('takeResultPhoto').hidden=$('cancelResultPhoto').hidden=true;$('armResultPhoto').hidden=!!resultPhoto||!tracking;$('resultPhotoHelp').textContent=resultPhoto?'Photo ready. Save or share only if you choose.':'Optional photo. Nothing is captured until you choose.';}
+function cancelPhoto(){photoArmed=false;holdStart=0;photoDeadline=0;cancelAnimationFrame(photoRaf);photoRaf=0;$('takeResultPhoto').disabled=false;resultLive.hidden=true;resultLive.width=resultLive.height=1;$('takeResultPhoto').hidden=$('cancelResultPhoto').hidden=true;$('armResultPhoto').hidden=!!resultPhoto||!tracking;$('resultPhotoHelp').textContent=resultPhoto?'Photo ready. Save or share only if you choose.':'Optional photo. Nothing is captured until you choose.';}
 function closeResults(){cancelPhoto();resultPhoto=null;resultBlob=null;resultGeneration++;resultCard.getContext('2d').clearRect(0,0,resultCard.width,resultCard.height);if(resultModal.open)resultModal.close();}
 function showResults(){closeResults();if(pauseModal.open)pauseModal.close();$('resultTitle').textContent=scores[0]>=7?'You won.':'You lost.';$('resultPhotoOptions').hidden=!(tracking&&stream);$('armResultPhoto').hidden=false;$('removeResultPhoto').hidden=true;$('resultNotice').textContent='Save or share your match moment.';resultModal.showModal();paintResult();setMusicMix();}
 function drawResultCamera(dest){if(!stream||v.readyState<2||!v.videoWidth)return false;const scale=Math.min(1,960/v.videoWidth);const w=Math.max(1,Math.round(v.videoWidth*scale)),h=Math.max(1,Math.round(v.videoHeight*scale));if(dest.width!==w||dest.height!==h){dest.width=w;dest.height=h;}const ctx=dest.getContext('2d');ctx.setTransform(-1,0,0,1,w,0);ctx.drawImage(v,0,0,dest.width,dest.height);ctx.drawImage(lc.canvas,0,0,dest.width,dest.height);return true;}
-function captureResultPhoto(){if(!photoArmed||!resultModal.open)return;const snap=document.createElement('canvas');if(!drawResultCamera(snap)){ $('resultPhotoHelp').textContent='Camera not ready. Try again or share your score.';return;}resultPhoto=snap;cancelPhoto();$('removeResultPhoto').hidden=false;paintResult();tone(950,.08,.045,'triangle',450);}
+function captureResultPhoto(){if(!photoArmed||!resultModal.open||document.hidden)return;const snap=document.createElement('canvas');if(!drawResultCamera(snap)){photoDeadline=0;holdStart=0;$('takeResultPhoto').disabled=false;$('resultPhotoHelp').textContent='Camera not ready. Try again or share your score.';return;}resultPhoto=snap;cancelPhoto();$('removeResultPhoto').hidden=false;paintResult();tone(950,.08,.045,'triangle',450);}
 function openPalm(hand){if(!hand)return false;const dist=(a,b)=>Math.hypot(hand[a].x-hand[b].x,hand[a].y-hand[b].y,hand[a].z-hand[b].z);return [[8,6],[12,10],[16,14],[20,18]].every(([tip,joint])=>dist(0,tip)>1.15*dist(0,joint));}
-function updateResultGesture(hand,t){if(!photoArmed||!resultModal.open)return;if(document.hidden){holdStart=0;return;}drawResultCamera(resultLive);if(!openPalm(hand)){holdStart=0;$('resultPhotoHelp').textContent='Hold an open hand for one second, or tap Take photo.';return;}if(!holdStart)holdStart=t;const remaining=Math.max(0,1000-(t-holdStart));$('resultPhotoHelp').textContent='Hold still… '+Math.ceil(remaining/1000);if(!remaining)captureResultPhoto();}
-$('armResultPhoto').onclick=()=>{if(!tracking||!stream)return;photoArmed=true;holdStart=0;resultLive.hidden=false;$('armResultPhoto').hidden=true;$('takeResultPhoto').hidden=$('cancelResultPhoto').hidden=false;$('resultPhotoHelp').textContent='Hold an open hand for one second, or tap Take photo.';drawResultCamera(resultLive);};
-$('takeResultPhoto').onclick=captureResultPhoto;$('cancelResultPhoto').onclick=cancelPhoto;$('removeResultPhoto').onclick=()=>{resultPhoto=null;$('removeResultPhoto').hidden=true;cancelPhoto();paintResult();};
+function startPhotoCountdown(){
+ if(!photoArmed||!resultModal.open||document.hidden||photoDeadline)return;
+ photoDeadline=performance.now()+PHOTO_COUNTDOWN_MS;holdStart=0;$('takeResultPhoto').disabled=true;
+ $('resultPhotoHelp').textContent='Get ready! Photo in 4…';
+ function tick(t){
+   photoRaf=0;
+   if(!photoArmed||!resultModal.open||document.hidden){cancelPhoto();return;}
+   const remaining=photoDeadline-t;
+   if(remaining<=0){captureResultPhoto();return;}
+   drawResultCamera(resultLive);
+   $('resultPhotoHelp').textContent='Get ready! Photo in '+Math.ceil(remaining/1000)+'…';
+   photoRaf=requestAnimationFrame(tick);
+ }
+ photoRaf=requestAnimationFrame(tick);
+}
+function updateResultGesture(hand,t){
+ if(!photoArmed||!resultModal.open||document.hidden||photoDeadline)return;
+ drawResultCamera(resultLive);
+ if(!openPalm(hand)){holdStart=0;return;}
+ if(!holdStart)holdStart=t;
+ if(t-holdStart>=250)startPhotoCountdown();
+}
+$('armResultPhoto').onclick=()=>{if(!tracking||!stream)return;photoArmed=true;holdStart=0;resultLive.hidden=false;$('armResultPhoto').hidden=true;$('takeResultPhoto').hidden=$('cancelResultPhoto').hidden=false;$('resultPhotoHelp').textContent='Show an open hand or tap Take photo to start a 4-second countdown.';drawResultCamera(resultLive);};
+$('takeResultPhoto').onclick=startPhotoCountdown;$('cancelResultPhoto').onclick=cancelPhoto;$('removeResultPhoto').onclick=()=>{resultPhoto=null;$('removeResultPhoto').hidden=true;cancelPhoto();paintResult();};
 function downloadResult(){if(!resultBlob)return;const url=URL.createObjectURL(resultBlob),a=document.createElement('a');a.href=url;a.download='UNVIRGIN-'+scores[0]+'-'+scores[1]+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);$('resultNotice').textContent='Image ready to save or post.';}
 $('saveResult').onclick=downloadResult;
 $('shareResult').onclick=async()=>{if(!resultBlob)return;const file=new File([resultBlob],'UNVIRGIN-'+scores[0]+'-'+scores[1]+'.png',{type:'image/png'});try{if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'UNVIRGIN ARCADE',text:resultText()});}else{downloadResult();$('resultNotice').textContent='Save the image, then attach it to your social post.';}}catch(e){if(e.name!=='AbortError')$('resultNotice').textContent='Sharing unavailable. Use Save image instead.';}};
