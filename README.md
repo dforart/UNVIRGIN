@@ -1,19 +1,31 @@
-# UNVIRGIN Air Hockey
+# UNVIRGIN Arcade
 
-Official game: https://arcade.nobodydiesavirgin.com
-
+Production: https://arcade.nobodydiesavirgin.com
 Fallback: https://unvirginarcade.vercel.app
 
-Responsive, self-contained static browser game. First to seven; three opponent difficulties; touch/mouse or optional on-device MediaPipe camera controls. Paradise, Onyx and Silver have artwork clipped inside the rounded playing surface at 15% opacity and yellow, white/orange and black pucks respectively. Original soundtrack and logo intro are embedded.
+Static browser arcade. No installation, build command, database or account required.
 
-Match Moment provides win/loss score cards and optional local camera photos. Camera access requires permission; photos are captured only after opting in, and can be saved or shared by the player. No microphone, account, analytics, database or server-side photo upload. MediaPipe model/runtime downloads use external CDNs.
+## Routes
+- `/` — game selection hub.
+- `/hockey.html` — original Air Hockey, first to seven, three difficulties, three stadiums, 35% full-bleed floor artwork, existing intro and soundtrack.
+- `/bowling.html` — Aerial Bowling, ten frames, strike/spare scoring, three lanes, ball classes, gloves, animated introduction and original synthesized soundtrack.
 
-## Development and release
-Run `python3 -m http.server 8000` in the repository root, then open http://localhost:8000. Vercel deploys the `main` branch through its Git integration. Keep preview deployments protected and production public. Do not change the brand apex DNS; the arcade subdomain is already connected.
+## Bowling controls
+Touch/mouse: drag to aim, swipe upward to throw. Side controls set power and spin, then Roll. Keyboard: left/right arrows and Space (when focus is not on a control).
+Hand mode: explicitly allow camera access; open hand aims, close fist to grip, swing upward/forward and open to release. Lateral movement influences spin. The live camera feed is hidden during play. Camera availability, tracking performance and gesture recognition depend on device/browser.
+Ball classes: Chrome specializes in spin, Black in strength, White in speed. Glove finishes are cosmetic. Paradise, Onyx and Silver are visual lane themes.
 
-## Release smoke checks
-- Verify the Git commit matches the Vercel READY production deployment and both live URLs return HTTPS 200.
-- Start a pointer match; check all three stadiums and puck colors, countdown, pause/resume and replay.
-- Complete a win and a loss; confirm score card, save image and share fallback.
-- On a camera-capable phone, opt into hand control, verify permission denial fallback, gesture capture, cancel/remove photo, native sharing, and camera interruption.
-- Check portrait and landscape layouts and music controls.
+## Match Moment
+Both games support optional local photos when camera mode is active, four-second countdown, removal/retake, score card save and native sharing where supported. No camera photo is uploaded by the games. MediaPipe runtime/model are loaded from external CDNs. Camera requires HTTPS or localhost; microphone access is disabled.
+
+## Run locally
+From repository root: `python3 -m http.server 8000`, then open http://localhost:8000. Vercel serves the same static files; preserve vercel.json security headers.
+
+## Release checks
+- Verify both game links and return-to-arcade navigation.
+- Complete hockey match and confirm original intro, floor/puck selections, camera/pointer controls, results and music.
+- Bowl open frames, strikes, spares, gutters and tenth-frame bonus shots; perfect game scores 300.
+- Test all ball classes and lanes, pause/resume, replay, menu and camera disconnect.
+- On mobile and desktop, grant/deny camera permissions, test grip/release and swipe controls, check portrait/landscape and camera hidden during gameplay.
+- Test optional photo countdown, cancel, remove, retake, save and native share.
+- Real-device camera tests are required before claiming full gesture compatibility.
