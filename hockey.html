@@ -400,6 +400,9 @@ button,input,select{font-size:16px}
 /* V29: the artwork lives beneath the playing surface; the surround is plain. */
 #matchScreen{--stadium-x:6px;--stadium-y:6px}
 #matchScreen .canvaswrap{background-image:none;background-color:#171717;border:1px solid #5c5c5c;box-shadow:0 8px 24px #0008;border-radius:24px}
+
+/* V2 shared arcade button system; no hockey gameplay or layout changes. */
+button,.back,.backLink{font-family:Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:.025em;text-transform:uppercase}button small{font-weight:400;text-transform:none;letter-spacing:0}button.primary{background:#f4f3ef;color:#080808;border:1px solid #f4f3ef;box-shadow:none}button.ghost{box-shadow:none}button:focus-visible{outline:2px solid #f4f3ef;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -501,7 +504,7 @@ button,input,select{font-size:16px}
       <img data-art="logo" alt="UNVIRGIN logo">
       <h1>UNVIRGIN AIR HOCKEY.</h1>
     </div>
-    <button class="ghost pauseTrigger" id="pause" aria-label="Pause and open match menu" aria-haspopup="dialog">Ⅱ &nbsp; Pause</button>
+    <button class="ghost pauseTrigger" id="pause" aria-label="Pause and open match menu" aria-haspopup="dialog">Pause</button>
   </header>
   <div class="layout">
     <section class="arena">
