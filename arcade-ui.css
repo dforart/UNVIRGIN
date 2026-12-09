@@ -1,0 +1,14 @@
+/* UNVIRGIN Arcade — shared control identity. Import after local styles in every game.
+   Keep game-specific artwork, camera, gameplay and selection geometry separate. */
+:root{--arcade-ink:#080808;--arcade-paper:#f4f3ef;--arcade-border:#4a4a4a;--arcade-radius:3px;--arcade-control-font:Helvetica,Arial,sans-serif}
+button,.back,.backLink,.arcade-action,.game .play{font-family:var(--arcade-control-font);font-weight:800;letter-spacing:.035em;text-transform:uppercase}
+button:not(.choice):not(.journeyDot):not(.cycle):not(#tap),.arcade-action{border-radius:var(--arcade-radius)!important;box-shadow:none!important}
+button.primary:not(.choice):not(#tap),.arcade-action.primary,.game .play{background:var(--arcade-paper)!important;color:var(--arcade-ink)!important;border:1px solid var(--arcade-paper)!important;border-radius:var(--arcade-radius)!important;box-shadow:none!important}
+button.ghost,.arcade-action.secondary{background:#111;color:var(--arcade-paper);border:1px solid var(--arcade-border)}
+button small{font-weight:400;letter-spacing:0;text-transform:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--arcade-paper);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+button.cycle{display:grid;place-items:center;border-radius:var(--arcade-radius)!important;background:#111;border:1px solid var(--arcade-border);box-shadow:none}
+button.cycle:active{background:var(--arcade-paper);color:var(--arcade-ink)}
+/* Do not decorate action labels with emoji. Use text and CSS navigation chevrons. */
+.game.future .play{background:transparent!important;color:#c5c5c3!important;border:1px solid #5a5a5a!important}
