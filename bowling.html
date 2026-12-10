@@ -373,7 +373,7 @@ body{background:#050506;color:#f4f4f6}
   }
   const back=[[lt,top],[rt,top],[rt,fy],[lt,fy]];poly(back,grad(0,top,0,fy,[[0,'#242429'],[.4,'#0e0e11'],[1,'#050506']]));
   c.fillStyle='#000';c.fillRect(lt+12,fy-115,rt-lt-24,115);c.strokeStyle='#ffffff20';c.strokeRect(lt+12,fy-115,rt-lt-24,115);
-  text('UNVIRGIN',450,top+50,31,'#f4f4f5',800);text('AERIAL BOWLING',450,top+71,11,'#c6c6cb',500);
+  drawWallScoreboard({frame:1,total:0,state:'READY'});
   // Floor wings extend the wall material and pick up the same light.
   const wings=[[[0,edgeY],[lt,fy],[L.x,fy],[N.x,N.y],[0,H]],[[rt,fy],[W,edgeY],[W,H],[M.x,M.y],[R.x,fy]]];
   for(const wing of wings){poly(wing,grad(0,fy,0,H,[[0,th.surround[0]],[.46,th.surround[1]],[1,th.surround[2]]]));if(arena==='onyx')marble(wing,rng,'#b88d5938',25);}
@@ -398,7 +398,43 @@ body{background:#050506;color:#f4f4f6}
   const vignette=c.createRadialGradient(W/2,H*.52,W*.2,W/2,H*.52,W*.78);vignette.addColorStop(0,'#0000');vignette.addColorStop(.75,'#0000');vignette.addColorStop(1,'#0006');c.fillStyle=vignette;c.fillRect(0,0,W,H);
  }
  function getBackdrop(){if(backdrops.has(arena))return backdrops.get(arena);paintBackdrop();const s=surface(W,H);s.getContext('2d').drawImage(cv,0,0);backdrops.set(arena,s);return s;}
- function draw(){backdrop=getBackdrop();backdropArena=arena;c.drawImage(backdrop,0,0);
+ // Rear-wall digital display is painted over the cached architecture so scores stay live.
+ function drawWallScoreboard(data){
+  const l=proj(-1,11.8).x-18,r=proj(1,11.8).x+18,x=l+10,y=126,w=r-l-20,h=108;
+  const accent=arena==='onyx'?'#ffd294':arena==='paradise'?'#f7d969':'#d6e4f8';
+  c.save();
+  c.fillStyle='#08090b';c.fillRect(x-2,y-2,w+4,h+4);
+  c.fillStyle=grad(0,y,0,y+h,[[0,'#34363a'],[.045,'#17181b'],[.95,'#111215'],[1,'#44464a']]);c.fillRect(x,y,w,h);
+  c.strokeStyle='#686b7066';c.lineWidth=1;c.strokeRect(x+.5,y+.5,w-1,h-1);
+  const sx=x+5,sy=y+5,sw=w-10,sh=h-10,mid=x+w/2;
+  c.fillStyle=grad(0,sy,0,sy+sh,[[0,'#11151a'],[.42,'#070b0f'],[1,'#040608']]);c.fillRect(sx,sy,sw,sh);
+  c.strokeStyle='#ffffff12';c.strokeRect(sx+.5,sy+.5,sw-1,sh-1);
+  // Thin divisions and compact, legible numeric display.
+  line([sx+8,sy+22],[sx+sw-8,sy+22],'#76808c55',.8);
+  line([mid,sy+29],[mid,sy+65],'#76808c40',.8);
+  line([sx+8,sy+72],[sx+sw-8,sy+72],'#76808c55',.8);
+  text('PLAYER 1',mid,sy+15,12,'#d4d8dc',700);
+  text('FRAME',sx+sw*.25,sy+36,10,'#a6afb9',700);
+  text('SCORE',sx+sw*.75,sy+36,10,'#a6afb9',700);
+  c.shadowBlur=5;c.shadowColor=accent;
+  text(String(data.frame).padStart(2,'0')+' / 10',sx+sw*.25,sy+61,23,accent,700);
+  text(String(data.total).padStart(3,'0'),sx+sw*.75,sy+61,26,'#f4f5f6',800);
+  c.shadowBlur=0;
+  const state=String(data.state||'READY');
+  text(state,mid,sy+89,13,accent,800);
+  c.restore();
+ }
+ function wallDisplayState(){
+  const call=$('message').textContent.trim();
+  if(phase==='done')return 'MATCH COMPLETE';
+  if(paused)return 'PAUSED';
+  if(phase==='rolling')return 'BALL IN MOTION';
+  if(call==='STRIKE!'||call==='SPARE!')return call;
+  if(call==='GUTTER / NO PINS')return 'GUTTER BALL';
+  if(/^\d+ PINS$/.test(call))return call;
+  return 'READY';
+ }
+ function draw(){backdrop=getBackdrop();backdropArena=arena;c.drawImage(backdrop,0,0);drawWallScoreboard({frame:Math.min(fi+1,10),total:Number($('score').textContent)||0,state:wallDisplayState()});
   const sorted=pins.slice().sort((a,b)=>b.z-a.z);for(const p of sorted)pin(p,true);for(const p of sorted)pin(p);
   if(ball&&ball.z<12.3){const p=proj(ball.x,ball.z);drawBall(p,ballType,91*p.scale,ball.age*5+ball.spin*ball.age*3);}else if(phase==='ready'){const p=proj(aim,0);c.save();const q=proj(aim,.75);line([p.x,p.y-25],[q.x,q.y],themes[arena].ink+'35',1.5);c.restore();drawBall(p,ballType,91);if(control==='hand'&&hand&&performance.now()-handSeen<500)drawPalm(clamp(p.x+105,65,835),1030,42,glove);}
  }
