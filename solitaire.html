@@ -14,6 +14,31 @@
 .card.back:before,.swatch:before{inset:3%;border:1px solid currentColor;background:var(--original-art) center/cover no-repeat;border-radius:3px;opacity:1}
 .card.back:after,.swatch:after{content:none}
 .deck .swatch{width:78%;max-width:105px;box-shadow:0 3px 9px #0007}
+
+/* Square-card geometry, including all piles, previews and dragged cards. */
+.table{--step:clamp(18px,3vw,32px)}
+.pile{aspect-ratio:1/1}
+.tableau .pile{aspect-ratio:auto;min-height:0}
+.card,.slot,.swatch{aspect-ratio:1/1;border-radius:clamp(4px,.65vw,9px)!important}
+.card .corner{top:5%;left:7%;font-size:clamp(10px,2.1vw,22px);line-height:1;display:flex;align-items:center;gap:2px}
+.card .corner i{font-size:.85em}
+.card .corner.bottom{top:auto;left:auto;bottom:5%;right:7%;transform:rotate(180deg)}
+.card .pip{font-size:clamp(15px,4.3vw,46px);opacity:.92}
+.card .court{font-size:clamp(10px,2.6vw,24px);margin:26% 20%}
+.card .brandline{bottom:5%;left:6%;font-size:clamp(3px,.56vw,7px)}
+.deck .swatch{width:78%;max-width:105px;aspect-ratio:1/1}
+@media(max-width:600px){
+ .table{--step:clamp(16px,4.6vw,23px)}
+ .table .card .pip{font-size:clamp(14px,4.3vw,29px)}
+ .table .card .court{font-size:clamp(9px,2.5vw,17px);margin:26% 18%}
+ .table .card .corner{font-size:clamp(9px,2.55vw,14px);gap:1px}
+ .table .card .corner.bottom{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .table{--step:21px}
+ .table .card .corner{font-size:15px}
+ .table .card .pip{font-size:34px}
+}
 </style><link rel="stylesheet" href="/arcade-ui.css"></head>
 <body><main class="shell"><header class="top"><div><div class="brand">UNVIRGIN / ARCADE</div><h1>SOLITAIRE</h1></div><button id="menuBtn" class="ghost menuBtn" aria-haspopup="dialog" aria-expanded="false"><span class="bars" aria-hidden="true"></span> MENU</button></header><div class="stats"><span>03 / KLONDIKE</span><span>MOVES <b id="moves">0</b></span><span>TIME <b id="time">00:00</b></span><span><b id="score">0</b>/52</span></div>
 <section id="table" class="table" data-theme="paradise" aria-label="Solitaire card table"><div class="labelrow"><span>STOCK / WASTE</span><span>FOUNDATIONS / A–K</span></div><div class="row toprow" id="toprow"></div><div class="row tableau" id="tableau"></div></section><footer class="foot"><span class="status" id="status" role="status">Select a deck or start playing.</span><span id="mode">TOUCH / MOUSE</span></footer></main>
