@@ -265,37 +265,40 @@ html,body,.header,.cinematicHero,.storyStage,.drawer,.feature,.previewNote{backg
 @media(min-height:520px) and (max-height:610px){.story-live .story{height:320svh}.story-live .storyStage{position:sticky;top:var(--story-top,64px);height:calc(100svh - var(--story-top,64px));display:flex;overflow:hidden}.story-live .stageScenes{overflow:hidden}.story-live .storyScene{position:absolute;inset:0;min-height:0;border:0;opacity:var(--scene-opacity,0);visibility:visible;pointer-events:none;transform:translate3d(0,var(--scene-y,0px),0)}.story-live .storyScene.active{pointer-events:auto;opacity:var(--scene-opacity,1)}.story-live .sceneArtwork{min-height:0}.story-live .sceneCopy h2{font-size:34px}.story-live .sceneCopy p{margin:5px 0}.story-live .stageTop,.story-live .stageFoot{padding-block:5px}}
 @media(prefers-reduced-motion:reduce){.heroCopy,.heroBackdrop,.story-flow .sceneArtwork,.story-flow .sceneCopy h2{transform:none!important;opacity:1!important;clip-path:none!important}}
 
-/* UNVIRGIN orange accent + continuous editorial reveal system. */
+/* UNVIRGIN: restrained signature orange, reserved for priority actions. */
 :root{--accent:#ff6b00;--accent-ink:#000}
-::selection{background:var(--accent);color:#000}
-.header .nav a[aria-current="page"],.mobileNav a[aria-current="page"]{color:var(--accent);text-decoration-color:var(--accent)}
+::selection{background:#f4f3ef;color:#000}
+.header .nav a[aria-current="page"],.mobileNav a[aria-current="page"]{color:#f4f3ef;text-decoration-color:#f4f3ef}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#000}
 .btn.primary:hover{background:#ff8533;border-color:#ff8533}
 .btn:not(.primary):hover,.sceneLink:hover{color:var(--accent);border-color:var(--accent)}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline-color:var(--accent)}
-.heroTop .micro:last-child,.heroCross,.stageCounter,.stageFoot .micro:last-child,.sceneCopy>.micro{color:var(--accent)}
-.cinematicHero h1 .heroLine:nth-child(3)>span{color:var(--accent)}
-.heroOrbit{border-color:#ff6b0038}
-.heroGhost{-webkit-text-stroke:1px #ff6b0040}
-.scrollTrack{border-color:var(--accent)}
-.scrollTrack span,.stageProgress>span{background:var(--accent)}
-.scrollCue:hover,.sceneLink{color:var(--accent)}
-.sceneLink{border-bottom-color:var(--accent)}
-.editorialPrint{background:var(--accent);color:#000}
-.sheetMid{background:var(--accent);color:#000}
-.feature .index{color:#ff6b001c}
-.filter[aria-pressed=true]{background:var(--accent);color:#000;border-color:var(--accent)}
-.page .sectionHead .micro,.sectionHead .micro{color:var(--accent)}
-.bag #bagCount{color:var(--accent)}
+.heroTop .micro:last-child,.heroCross,.stageCounter,.stageFoot .micro:last-child,.sceneCopy>.micro{color:var(--muted)}
+.cinematicHero h1 .heroLine:nth-child(3)>span{color:#b9b8b4}
+.heroOrbit{border-color:#ffffff24}
+.heroGhost{-webkit-text-stroke:1px #ffffff1e}
+.scrollTrack{border-color:#777}
+.scrollTrack span,.stageProgress>span{background:#f4f3ef}
+.scrollCue:hover{color:var(--accent)}
+.sceneLink{color:#f4f3ef;border-bottom-color:#ddd}
+.editorialPrint{background:#d3d0c7;color:#000}
+.sheetMid{background:#8b8981;color:#000}
+.feature .index{color:#ffffff08}
+.filter[aria-pressed=true]{background:#f4f3ef;color:#000;border-color:#f4f3ef}
+.page .sectionHead .micro,.sectionHead .micro,.bag #bagCount{color:var(--muted)}
 .heroBottom .actions{flex-wrap:wrap;gap:8px}
 .heroBottom .actions .btn{min-width:94px;justify-content:center}
 #home .feature .btn{font-size:16px}
 #home .featureGrid{background:#333;border-color:#333}
 #home .feature{background:#000}
 #home .feature:hover{background:#111}
-#home .feature .btn{color:var(--accent);border-color:var(--accent)}
+#home .feature .btn{color:#f4f3ef;border-color:#666}
+#home .feature:hover .btn{color:var(--accent);border-color:var(--accent)}
+/* Repeated primary product and game controls are neutral until interacted with. */
+#shop .product .btn.primary,#arcade .games .btn.primary{background:transparent;color:#f4f3ef;border-color:#777}
+#shop .product .btn.primary:hover,#arcade .games .btn.primary:hover,#shop .product .btn.primary:focus-visible,#arcade .games .btn.primary:focus-visible{background:var(--accent);border-color:var(--accent);color:#000}
 /* Progress follows the whole page, including archive, shop and arcade views. */
-.siteScrollProgress{position:fixed;z-index:1000;top:0;left:0;width:100%;height:3px;background:transparent;pointer-events:none}
+.siteScrollProgress{position:fixed;z-index:1000;top:0;left:0;width:100%;height:2px;background:transparent;pointer-events:none}
 .siteScrollProgress>span{height:100%;display:block;background:var(--accent);transform:scaleX(0);transform-origin:left;will-change:transform}
 .page-motion .scroll-motion{opacity:var(--motion-opacity,1);transform:translate3d(0,var(--motion-y,0px),0);transition:none}
 .page-motion .scroll-art{clip-path:inset(0 0 var(--motion-mask,0%) 0);transform:translate3d(0,var(--motion-y,0px),0);opacity:var(--motion-opacity,1);transition:none}
