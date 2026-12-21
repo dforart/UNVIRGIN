@@ -1,0 +1,9 @@
+{
+  "appId": "com.nobodydiesavirgin.unvirgin",
+  "appName": "UNVIRGIN",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#000000"
+  }
+}
